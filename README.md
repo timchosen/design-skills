@@ -68,13 +68,17 @@ skills/saas-landing-styles/
 
 Three storefront styles adapted from the SaaS set for online shops, covering the product grid and cards, collection filters, product page, cart drawer, checkout entry, trust strip, header/footer and a mobile menu that works without JavaScript.
 
+![The three storefront styles](docs/screenshots/storefront.jpg)
+
+_The working pages in [`skills/ecommerce-storefront-styles/templates/html/`](skills/ecommerce-storefront-styles/templates/html), as they open in a browser. Before/after shots from the DashCommerce demo are in [`examples/dashcommerce/`](skills/ecommerce-storefront-styles/examples/dashcommerce)._
+
 | # | Style | Fonts | Adapted from |
 |---|---|---|---|
 | 01 | Calm shelf | Nunito Sans + Inter | 01 Calm commerce |
 | 02 | Bold blocks | Archivo (condensed) | 05 Bold blocks |
 | 03 | Dark precision | Inter Tight + Inter + JetBrains Mono | 02 Dark precision |
 
-They ship as switchable templates (`<html data-template>` plus one CSS file each) on top of the store's existing theme, so cart, checkout and product logic stay untouched. Includes drawn placeholder product art, screenshot / cart-drawer / no-JS menu / axe contrast / SEO snapshot scripts, and before/after shots from the DashCommerce demo.
+They come as plain HTML pages (one self-contained file per style, any stack) and as switchable templates for an existing store (`<html data-template>` plus one CSS file each) on top of its theme, so cart, checkout and product logic stay untouched. Includes drawn placeholder product art, screenshot / cart-drawer / no-JS menu / axe contrast / SEO snapshot scripts, and before/after shots from the DashCommerce demo.
 
 ```
 skills/ecommerce-storefront-styles/
@@ -85,6 +89,7 @@ skills/ecommerce-storefront-styles/
     styles/01-calm-shelf.md … one file per style
     seo.md                    Product JSON-LD, filter and template params
     style-board.html          the three styles on one store, to show a client
+  templates/html/             one self-contained storefront page per style, no build step
   templates/astro/            templates.ts, ProductArt.astro, shared + per-style CSS
   scripts/                    shoot-store, check-cart-menu, contrast (axe), seo-snapshot
   examples/dashcommerce/      screenshots from the first run

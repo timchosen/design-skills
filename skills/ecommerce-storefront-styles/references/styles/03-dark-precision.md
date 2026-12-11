@@ -2,6 +2,8 @@
 
 Night mode with hairlines. Products spot-lit on a dark stage, SKUs and prices in mono, one lime accent. Adapted from SaaS style 02 Dark precision.
 
+Working page: `templates/html/03-dark-precision.html` (plain HTML, any stack)
+
 Working CSS: `templates/astro/styles/precision.css` · Screens: `examples/dashcommerce/precision-*.jpg`
 
 ## Fonts

@@ -2,6 +2,8 @@
 
 Light and quiet. Products sit on warm grey shelves; one black pill button; amber only for underlines, tags and progress. Adapted from SaaS style 01 Calm commerce.
 
+Working page: `templates/html/01-calm-shelf.html` (plain HTML, any stack)
+
 Working CSS: `templates/astro/styles/calm.css` · Screens: `examples/dashcommerce/calm-*.jpg`
 
 ## Fonts
