@@ -2,7 +2,7 @@
 
 Light, airy and modern. Frosted panels over soft colour. In the spirit of Framer-style AI tools.
 
-Working page: `templates/astro/components/Glass.astro`
+Working page: `templates/html/07-glass.html` (any stack) · `templates/astro/components/Glass.astro` (Astro)
 
 ## Fonts
 Manrope 800 for display (-0.055em); Manrope 400–700 body.

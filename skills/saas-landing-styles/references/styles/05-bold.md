@@ -2,7 +2,7 @@
 
 Loud colour, thick outlines, hard shadows. Impossible to miss. In the spirit of Gumroad, Mailchimp.
 
-Working page: `templates/astro/components/Bold.astro`
+Working page: `templates/html/05-bold.html` (any stack) · `templates/astro/components/Bold.astro` (Astro)
 
 ## Fonts
 Archivo 900 at a condensed width (wdth 70–80) in uppercase for display; Archivo 500–800 for body.

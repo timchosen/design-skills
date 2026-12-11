@@ -9,7 +9,7 @@ Personal sites for designers, developers, photographers and studios. The work is
 
 Six styles, each written down as fonts, colours, menu, hero, sections, images and motion, with a live sample in `references/style-board.html` (open the **Portfolio** tab; sample brand: Mara Lindqvist, An independent product designer (made up) showing case studies, writing and a way to get in touch).
 
-This skill reuses the method in `../saas-landing-styles`: research, one content file, a `noindex` design lab, screenshot checks, SEO before/after and a pull request. Read `../saas-landing-styles/references/process.md`, `motion.md` and `seo.md` for those steps, and `../saas-landing-styles/templates/astro/` for the lab structure to build pages in.
+This skill reuses the method in `../saas-landing-styles`: research, one content file, a `noindex` design lab, screenshot checks, SEO before/after and a pull request. Read `../saas-landing-styles/references/process.md`, `motion.md` and `seo.md` for those steps, and `../saas-landing-styles/references/stacks.md` for building the pages in any stack (plain HTML, React/Next.js, Vue, Svelte, Astro, WordPress, Webflow).
 
 ## The six styles
 
@@ -37,5 +37,5 @@ This skill reuses the method in `../saas-landing-styles`: research, one content 
 
 1. Pick a style with the client from the style board.
 2. Read its style file for the decisions, and the sample's HTML/CSS in the style board (classes `.pf1`–`.pf6`) for proportions and details. Samples are sized in container units; convert to a real type scale and spacing.
-3. Build it in a design lab page (`/lab/<style>`) using the SaaS template's layout, then follow the SaaS process for checks and SEO.
+3. Build it as a design-lab page (`/lab/<style>`) in the site's own stack, using a file in `../saas-landing-styles/templates/html/` as the page skeleton (head, reset, reveal script, lab bar), then follow the SaaS process for checks and SEO.
 4. Replace every drawn placeholder with real photography, renders or screens before launch.

@@ -2,7 +2,7 @@
 
 Cinematic. One idea per screen, the product shown huge. In the spirit of Apple product pages.
 
-Working page: `templates/astro/components/Story.astro`
+Working page: `templates/html/09-story.html` (any stack) · `templates/astro/components/Story.astro` (Astro)
 
 ## Fonts
 Outfit 700–800 very large (-0.04 to -0.06em); Inter body.

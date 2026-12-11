@@ -2,7 +2,7 @@
 
 Warm and approachable. Real merchants, drawn with character. In the spirit of Slack, Loom.
 
-Working page: `templates/astro/components/Illustrated.astro`
+Working page: `templates/html/10-illustrated.html` (any stack) · `templates/astro/components/Illustrated.astro` (Astro)
 
 ## Fonts
 Lexend 700 for display (-0.045em); Lexend 400–600 body.

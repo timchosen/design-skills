@@ -2,7 +2,7 @@
 
 Colour that moves. Polished, premium and a little bold. In the spirit of Stripe.
 
-Working page: `templates/astro/components/Gradient.astro`
+Working page: `templates/html/03-gradient.html` (any stack) · `templates/astro/components/Gradient.astro` (Astro)
 
 ## Fonts
 Sora 700 for display (-0.04em); Inter body; JetBrains Mono for code.

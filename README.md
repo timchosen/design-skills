@@ -1,10 +1,10 @@
 # design-skills
 
-Design skills for redesigning websites: ten SaaS landing-page styles, plus six styles each for hardware, portfolio, medical and AI startup sites. Every style is written down as decisions (fonts, colours, menu, hero, sections, images, motion) with a live sample.
+Design skills for redesigning websites: ten SaaS landing-page styles, plus six styles each for hardware, portfolio, medical and AI startup sites. Every style is written down as decisions (fonts, colours, menu, hero, sections, images, motion) with a live sample. The skills work with any stack: plain HTML/CSS, React/Next.js, Vue/Nuxt, Svelte, Astro, WordPress, Webflow or Framer.
 
 | Skill | Styles | For |
 |---|---|---|
-| [saas-landing-styles](skills/saas-landing-styles) | 10 | Software and SaaS marketing sites (with working Astro pages) |
+| [saas-landing-styles](skills/saas-landing-styles) | 10 | Software and SaaS marketing sites (working pages in plain HTML and Astro) |
 | [hardware-styles](skills/hardware-styles) | 6 | Physical products, devices, DTC hardware |
 | [portfolio-styles](skills/portfolio-styles) | 6 | Designers, developers, studios |
 | [medical-styles](skills/medical-styles) | 6 | Clinics, practices, telehealth, specialist services |
@@ -14,7 +14,7 @@ The niche skills reuse the SaaS skill's method (research, one content file, a de
 
 ## saas-landing-styles
 
-Ten landing-page styles for software products, each written down as decisions (fonts, colours, menu, hero, sections, images, motion) and backed by a working Astro page:
+Ten landing-page styles for software products, each written down as decisions (fonts, colours, menu, hero, sections, images, motion) and backed by a working page in plain HTML (open in a browser, port to any stack) and in Astro:
 
 | # | Style | Fonts | Feels like |
 |---|---|---|---|
@@ -54,9 +54,11 @@ skills/saas-landing-styles/
     styles/01-calm.md …     one file per style: fonts, colours, menu, hero, sections, images, motion, rules
     motion.md               which motion library or video tool to use
     seo.md                  what to check before and after a redesign
+    stacks.md               moving a style into React, Vue, Svelte, Astro, WordPress, Webflow
     style-board.html        all ten styles on one page, to show a client
-  templates/astro/          working design-lab pages for all ten styles
-  scripts/shoot.cjs         screenshots at 1440px and 390px, overflow and console checks
+  templates/html/           one self-contained HTML page per style, no build step
+  templates/astro/          the same pages as an Astro design lab
+  scripts/shoot.cjs         screenshots of any URL at 1440px and 390px, overflow and console checks
 ```
 
 ## hardware-styles
@@ -87,7 +89,7 @@ Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, a
 
 ## Coming next
 
-Working Astro pages for the niche styles, an e-commerce storefront set, and more niches.
+Working HTML pages for the niche styles, an e-commerce storefront set, and more niches.
 
 ## Licence
 

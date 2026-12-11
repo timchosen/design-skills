@@ -2,7 +2,7 @@
 
 Warm, human and calm. Reads like a well-made notebook. In the spirit of Notion, Basecamp.
 
-Working page: `templates/astro/components/Editorial.astro`
+Working page: `templates/html/04-editorial.html` (any stack) · `templates/astro/components/Editorial.astro` (Astro)
 
 ## Fonts
 Newsreader 500 for headlines, quotes and big paragraphs; Inter for UI and body.

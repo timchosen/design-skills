@@ -2,7 +2,7 @@
 
 Credible and clear. Proof, numbers and security up front. In the spirit of HubSpot, Intercom.
 
-Working page: `templates/astro/components/Enterprise.astro`
+Working page: `templates/html/08-enterprise.html` (any stack) · `templates/astro/components/Enterprise.astro` (Astro)
 
 ## Fonts
 IBM Plex Sans 700 for display (-0.025em); Plex Sans body; Plex Mono for code.
