@@ -4,6 +4,8 @@ An app you'd actually download. Rounded, light and quick. In the spirit of Moder
 
 Sample: `references/style-board.html#medical-4` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/04-telehealth-app.html` (plain HTML, any stack)
+
 ## Fonts
 DM Sans 700 for headlines (very tight), DM Sans 400–500 for UI
 

@@ -4,6 +4,8 @@ The device alone on a quiet background. Nothing competes with it. In the spirit 
 
 Sample: `references/style-board.html#hardware-1` (sample brand: Novu Air).
 
+Working page: `templates/html/01-pure-product.html` (plain HTML, any stack)
+
 ## Fonts
 Plus Jakarta Sans (800, tight) + Plus Jakarta Sans
 

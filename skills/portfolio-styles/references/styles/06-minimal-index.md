@@ -4,6 +4,8 @@ A quiet list of work; the preview appears exactly where you look. In the spirit 
 
 Sample: `references/style-board.html#portfolio-6` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/06-minimal-index.html` (plain HTML, any stack)
+
 ## Fonts
 Instrument Serif + Instrument Sans
 

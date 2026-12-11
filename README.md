@@ -85,11 +85,11 @@ The SaaS styles with AI-native graphics and motion: Dark precision, Gradient wav
 
 ![The six AI startup styles](docs/screenshots/ai.jpg)
 
-Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, and the full style board in `references/style-board.html`.
+Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, a full working homepage per style in `templates/html/` (plain HTML, no build step), and the style board in `references/style-board.html`.
 
 ## Coming next
 
-Working HTML pages for the niche styles, an e-commerce storefront set, and more niches.
+An e-commerce storefront set, and more niches.
 
 ## Licence
 

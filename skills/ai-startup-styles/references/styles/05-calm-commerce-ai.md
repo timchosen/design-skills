@@ -4,6 +4,8 @@ Quiet and product-first: one match, shown clearly. In the spirit of WordPress.co
 
 Sample: `references/style-board.html#ai-5` (sample brand: Tessel).
 
+Working page: `templates/html/05-calm-commerce-ai.html` (plain HTML, any stack)
+
 ## Fonts
 Nunito Sans (regular, tight) + Inter
 

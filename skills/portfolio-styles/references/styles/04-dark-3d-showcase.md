@@ -4,6 +4,8 @@ Immersive and technical. The work floats in space around you. In the spirit of a
 
 Sample: `references/style-board.html#portfolio-4` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/04-dark-3d-showcase.html` (plain HTML, any stack)
+
 ## Fonts
 Syne (800) + Inter
 

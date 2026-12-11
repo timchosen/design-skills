@@ -4,6 +4,8 @@ Unhurried and discreet. Feels like a good hotel, not a waiting room. In the spir
 
 Sample: `references/style-board.html#medical-5` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/05-premium-private-practice.html` (plain HTML, any stack)
+
 ## Fonts
 Cormorant Garamond 400 for headlines, Jost 400–500 spaced capitals for UI
 

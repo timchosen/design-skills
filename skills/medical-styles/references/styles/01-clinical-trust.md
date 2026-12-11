@@ -4,6 +4,8 @@ Booking first. Calm blue, clear facts, nothing to hunt for. In the spirit of Mod
 
 Sample: `references/style-board.html#medical-1` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/01-clinical-trust.html` (plain HTML, any stack)
+
 ## Fonts
 Figtree 800 for headlines (tight), Figtree 400–600 for UI
 

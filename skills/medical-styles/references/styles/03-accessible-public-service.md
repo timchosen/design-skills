@@ -4,6 +4,8 @@ Plain words, big type, obvious next step. Works for everyone, on any phone. In t
 
 Sample: `references/style-board.html#medical-3` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/03-accessible-public-service.html` (plain HTML, any stack)
+
 ## Fonts
 Atkinson Hyperlegible 700/400 throughout (designed for low-vision readers)
 

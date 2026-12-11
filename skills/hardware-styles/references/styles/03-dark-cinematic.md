@@ -4,6 +4,8 @@ A product lit like a film still. Quiet, expensive, made to be looked at. In the 
 
 Sample: `references/style-board.html#hardware-3` (sample brand: Novu Air).
 
+Working page: `templates/html/03-dark-cinematic.html` (plain HTML, any stack)
+
 ## Fonts
 Instrument Serif (display, italic accents) + Barlow (spaced uppercase labels)
 

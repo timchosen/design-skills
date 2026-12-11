@@ -4,6 +4,8 @@ The product in a real room. Sells a feeling, not a spec. In the spirit of Interi
 
 Sample: `references/style-board.html#hardware-6` (sample brand: Novu Air).
 
+Working page: `templates/html/06-home-editorial.html` (plain HTML, any stack)
+
 ## Fonts
 Fraunces (400, italic accents) + DM Sans
 

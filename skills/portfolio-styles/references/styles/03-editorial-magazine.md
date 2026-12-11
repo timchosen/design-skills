@@ -4,6 +4,8 @@ Each case study told like a feature story, with a cover and a pull quote. In the
 
 Sample: `references/style-board.html#portfolio-3` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/03-editorial-magazine.html` (plain HTML, any stack)
+
 ## Fonts
 Fraunces (serif display and italics) + Inter
 

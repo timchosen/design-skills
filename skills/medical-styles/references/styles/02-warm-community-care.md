@@ -4,6 +4,8 @@ Your neighbourhood clinic: friendly, local and plain-spoken. In the spirit of Co
 
 Sample: `references/style-board.html#medical-2` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/02-warm-community-care.html` (plain HTML, any stack)
+
 ## Fonts
 Nunito 800 for headlines, Nunito 600–700 for UI
 

@@ -4,6 +4,8 @@ Everything at a glance in friendly tiles: who, what, now and the best work. In t
 
 Sample: `references/style-board.html#portfolio-2` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/02-bento-studio.html` (plain HTML, any stack)
+
 ## Fonts
 Bricolage Grotesque (700–800) + JetBrains Mono for labels
 

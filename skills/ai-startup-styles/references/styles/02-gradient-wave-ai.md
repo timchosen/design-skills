@@ -4,6 +4,8 @@ Moving colour, with a question answered live in the hero. In the spirit of Strip
 
 Sample: `references/style-board.html#ai-2` (sample brand: Tessel).
 
+Working page: `templates/html/02-gradient-wave-ai.html` (plain HTML, any stack)
+
 ## Fonts
 Sora (700) + Inter
 

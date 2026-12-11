@@ -4,6 +4,8 @@ Night mode and hairlines, with the agent's run trace as the hero. In the spirit 
 
 Sample: `references/style-board.html#ai-1` (sample brand: Tessel).
 
+Working page: `templates/html/01-dark-precision-ai.html` (plain HTML, any stack)
+
 ## Fonts
 Inter Tight (600) + Inter; Geist Mono for logs
 

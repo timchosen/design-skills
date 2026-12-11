@@ -4,6 +4,8 @@ Warm and personal, like a sketchbook left open on a desk. In the spirit of illus
 
 Sample: `references/style-board.html#portfolio-5` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/05-playful-scrapbook.html` (plain HTML, any stack)
+
 ## Fonts
 DM Sans (700, tight) + Caveat for handwritten notes
 

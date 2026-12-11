@@ -4,6 +4,8 @@ Credible and controlled: where the agents run and who approves. In the spirit of
 
 Sample: `references/style-board.html#ai-6` (sample brand: Tessel).
 
+Working page: `templates/html/06-enterprise-trust-ai.html` (plain HTML, any stack)
+
 ## Fonts
 IBM Plex Sans (700)
 

@@ -4,6 +4,8 @@ For referrals and clinicians: precise, sourced and calm. In the spirit of Academ
 
 Sample: `references/style-board.html#medical-6` (sample brand: Riverbend Family Clinic).
 
+Working page: `templates/html/06-specialist-and-research.html` (plain HTML, any stack)
+
 ## Fonts
 Source Serif 4 600 for headlines, Source Sans 3 for UI, IBM Plex Mono for labels and data
 

@@ -4,6 +4,8 @@ Frosted and airy, with a living model core linking invoice to payment. In the sp
 
 Sample: `references/style-board.html#ai-4` (sample brand: Tessel).
 
+Working page: `templates/html/04-soft-glass-ai.html` (plain HTML, any stack)
+
 ## Fonts
 Manrope (800)
 

@@ -4,6 +4,8 @@ Strict grid, a huge name, and the best project shown like a poster. In the spiri
 
 Sample: `references/style-board.html#portfolio-1` (sample brand: Mara Lindqvist).
 
+Working page: `templates/html/01-swiss-case-study.html` (plain HTML, any stack)
+
 ## Fonts
 Inter Tight (800, very tight) + Inter
 

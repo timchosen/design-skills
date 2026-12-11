@@ -4,6 +4,8 @@ Bright blocks, big price, easy buy. Built to sell from an ad click. In the spiri
 
 Sample: `references/style-board.html#hardware-4` (sample brand: Novu Air).
 
+Working page: `templates/html/04-bold-dtc.html` (plain HTML, any stack)
+
 ## Fonts
 Bricolage Grotesque (800) + Bricolage Grotesque
 

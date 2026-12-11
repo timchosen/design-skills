@@ -4,6 +4,8 @@ Show how it works. Every layer labelled, every claim measurable. In the spirit o
 
 Sample: `references/style-board.html#hardware-5` (sample brand: Novu Air).
 
+Working page: `templates/html/05-exploded-view.html` (plain HTML, any stack)
+
 ## Fonts
 Red Hat Display (900) + Red Hat Mono
 

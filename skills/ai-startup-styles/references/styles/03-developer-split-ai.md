@@ -4,6 +4,8 @@ Code first: the agent runs in a terminal while you watch. In the spirit of Verce
 
 Sample: `references/style-board.html#ai-3` (sample brand: Tessel).
 
+Working page: `templates/html/03-developer-split-ai.html` (plain HTML, any stack)
+
 ## Fonts
 Geist (600) + Geist Mono
 

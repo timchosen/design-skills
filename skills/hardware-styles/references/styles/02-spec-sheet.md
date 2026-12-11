@@ -4,6 +4,8 @@ Engineered and honest. The product reads like a technical drawing. In the spirit
 
 Sample: `references/style-board.html#hardware-2` (sample brand: Novu Air).
 
+Working page: `templates/html/02-spec-sheet.html` (plain HTML, any stack)
+
 ## Fonts
 Space Grotesk (700, uppercase) + Space Mono
 
