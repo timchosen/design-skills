@@ -1,8 +1,18 @@
 {
   "name": "design-skills",
-  "version": "0.1.0",
-  "description": "Design skills for website redesigns: ten SaaS landing-page styles with a design-lab workflow, motion guide and SEO checks.",
-  "author": { "name": "Timchosen Uzua" },
+  "version": "0.2.0",
+  "description": "Design skills for website redesigns: ten SaaS landing-page styles and three e-commerce storefront styles, with design-lab and template workflows, motion guide and SEO checks.",
+  "author": {
+    "name": "Timchosen Uzua"
+  },
   "license": "MIT",
-  "keywords": ["design", "landing page", "saas", "redesign", "astro"]
+  "keywords": [
+    "design",
+    "landing page",
+    "saas",
+    "redesign",
+    "astro",
+    "ecommerce",
+    "storefront"
+  ]
 }

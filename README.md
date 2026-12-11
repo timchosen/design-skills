@@ -1,6 +1,6 @@
 # design-skills
 
-Design skills for redesigning websites, starting with SaaS landing pages.
+Design skills for redesigning websites: SaaS landing pages and e-commerce storefronts.
 
 ## saas-landing-styles
 
@@ -49,9 +49,35 @@ skills/saas-landing-styles/
   scripts/shoot.cjs         screenshots at 1440px and 390px, overflow and console checks
 ```
 
+## ecommerce-storefront-styles
+
+The first niche preset: three storefront styles adapted from the SaaS set for online shops, covering the product grid and cards, collection filters, product page, cart drawer, checkout entry, trust strip, header/footer and a mobile menu that works without JavaScript.
+
+| # | Style | Fonts | Adapted from |
+|---|---|---|---|
+| 01 | Calm shelf | Nunito Sans + Inter | 01 Calm commerce |
+| 02 | Bold blocks | Archivo (condensed) | 05 Bold blocks |
+| 03 | Dark precision | Inter Tight + Inter + JetBrains Mono | 02 Dark precision |
+
+They ship as switchable templates (`<html data-template>` plus one CSS file each) on top of the store's existing theme, so cart, checkout and product logic stay untouched. Includes drawn placeholder product art, screenshot / cart-drawer / no-JS menu / axe contrast / SEO snapshot scripts, and before/after shots from the DashCommerce demo.
+
+```
+skills/ecommerce-storefront-styles/
+  SKILL.md                    when to use, workflow, rules
+  references/
+    process.md                read the shop → board → token layer → checks → PR, with gotchas
+    storefront-parts.md       what each storefront part needs in any style
+    styles/01-calm-shelf.md … one file per style
+    seo.md                    Product JSON-LD, filter and template params
+    style-board.html          the three styles on one store, to show a client
+  templates/astro/            templates.ts, ProductArt.astro, shared + per-style CSS
+  scripts/                    shoot-store, check-cart-menu, contrast (axe), seo-snapshot
+  examples/dashcommerce/      screenshots from the first run
+```
+
 ### Coming next
 
-Niche presets built on the same method: hardware, portfolio, medical, AI startups.
+More niche presets on the same method: hardware, portfolio, medical, AI startups.
 
 ## Licence
 
