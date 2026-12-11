@@ -1,0 +1,218 @@
+---
+/** 08 Enterprise trust: mega menu, email sign-up, annotated dashboard, numbers, proof and security. */
+import AdminMock from "./AdminMock.astro";
+import CodeLines from "./CodeLines.astro";
+import { CHIPS, CLOSING, DEV, FAQS, FEATURES, FEATURES_INTRO, FOOTER, HERO, MIGRATE, NAV, PRICING, STATS, STEPS, USES } from "../../lib/landing";
+import { contactHref } from "../../lib/plans";
+const trust = ["Your own Stripe account", "PCI handled by Stripe", "MIT licensed source", "Export your data any time", "No platform fee", "Runs on your infrastructure"];
+---
+
+<div class="v">
+  <p class="top"><span>{HERO.announcement}.</span> <a href="/pricing">Compare plans</a></p>
+  <header class="nav">
+    <a class="logo" href="/lab"><i></i>DashCommerce</a>
+    <nav class="links" aria-label="Main">
+      <div class="mega"><button type="button">Product <span>▾</span></button>
+        <div class="panel">
+          <div><p class="ph">Features</p>{FEATURES.map((f) => <a href="#features"><b>{f.eyebrow}</b><span>{f.title}</span></a>)}</div>
+          <div><p class="ph">Use cases</p>{USES.map((u) => <a href={u.href}><b>{u.t}</b><span>{u.d}</span></a>)}</div>
+          <div class="promo"><p class="ph">Moving stores?</p><b>{MIGRATE.title}</b><span>{MIGRATE.note}</span><a href={MIGRATE.primary.href}>{MIGRATE.primary.label} →</a></div>
+        </div>
+      </div>
+      {NAV.slice(1).map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <a class="txt hide-m" href={contactHref("hosted")}>Contact sales</a>
+    <a class="btn hide-m" href={HERO.primary.href}>{HERO.primary.label}</a>
+    <details class="menu" data-menu><summary>Menu</summary>
+      <div class="sheet">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href={contactHref("hosted")}>Contact sales</a><a class="btn" href={HERO.primary.href}>{HERO.primary.label}</a></div></details>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <h1><span class="kick">{HERO.kicker}</span><span class="big">{HERO.title}</span></h1>
+          <p class="lede">{HERO.lede}</p>
+          <form class="signup" action="/contact" method="get">
+            <input type="hidden" name="topic" value="hosted" />
+            <label class="sr-only" for="em">Work email</label>
+            <input id="em" name="email" type="email" placeholder="Work email" autocomplete="email" />
+            <button type="submit">{HERO.primary.label}</button>
+          </form>
+          <p class="note">{HERO.note} <a href={HERO.secondary.href}>{HERO.secondary.label}</a></p>
+        </div>
+        <div class="dash">
+          <AdminMock rows={3} />
+          <span class="call c1">Revenue in every currency</span>
+          <span class="call c2">Renewals handled for you</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="numbers" id="features">
+      <div class="wrap">{STATS.map((s) => <div data-rv><b data-count={s.k}>{s.k}</b><span>{s.v}</span></div>)}</div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">{FEATURES_INTRO.eyebrow}</p><h2>{FEATURES_INTRO.title}</h2><p>{FEATURES_INTRO.text}</p></div>
+      <div class="feats">{FEATURES.map((f) => <article data-rv><span class="ico" aria-hidden="true">◆</span><h3>{f.title}</h3><p>{f.text}</p><a href="/docs/getting-started">Learn more →</a></article>)}</div>
+      <p class="also" data-rv><b>Also included:</b> {CHIPS.join(", ")}.</p>
+    </section>
+
+    <section class="trust">
+      <div class="wrap split">
+        <div data-rv><p class="eyebrow">Control and security</p><h2>Your payments, your data, your servers.</h2><p class="dim">Payments go straight to your Stripe account and card data never touches your store. The code is open, so your team can review every line.</p></div>
+        <ul class="badges" data-rv>{trust.map((t) => <li><span>✓</span>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap split">
+      <div data-rv><p class="eyebrow">{MIGRATE.eyebrow}</p><h2>{MIGRATE.title}</h2><p class="dim">{MIGRATE.text}</p>
+        <div class="ctas"><a class="btn" href={MIGRATE.primary.href}>{MIGRATE.primary.label}</a><a class="txt" href={MIGRATE.secondary.href}>{MIGRATE.secondary.label} →</a></div><p class="note">{MIGRATE.note}</p></div>
+      <div class="case" data-rv><p class="ph">What moves</p><ul>{MIGRATE.moves.map((m) => <li>{m}</li>)}</ul><p class="ph">Timeline</p><p>1–2 weeks, with 30 days of support after launch.</p></div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">Getting started</p><h2>From first install to first sale.</h2></div>
+      <ol class="steps">{STEPS.map((s) => <li data-rv><span>Step {s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </section>
+
+    <section class="wrap split">
+      <div data-rv><p class="eyebrow">{DEV.eyebrow}</p><h2>{DEV.title}</h2><p class="dim">{DEV.text}</p>
+        <div class="ctas"><a class="btn" href={DEV.primary.href}>{DEV.primary.label}</a><a class="txt" href={DEV.secondary.href}>{DEV.secondary.label} →</a></div></div>
+      <pre data-rv><code><CodeLines /></code></pre>
+    </section>
+
+    <section class="pricing">
+      <div class="wrap">
+        <div class="head center" data-rv><p class="eyebrow">{PRICING.eyebrow}</p><h2>{PRICING.title}</h2><p>{PRICING.text}</p></div>
+        <div class="plans" data-rv>
+          <div class="plan"><h3>{PRICING.self.name}</h3><b>{PRICING.self.price}</b><p>{PRICING.self.note}</p><a class="btn out" href={PRICING.self.href}>{PRICING.self.cta}</a></div>
+          {PRICING.plans.map((p) => <div class={`plan ${p.featured ? "feat" : ""}`}>{p.featured && <span class="rec">Recommended</span>}<h3>{p.name}</h3><b>{p.price}<small>/month</small></b><p>{p.note}</p><ul>{p.limits.map((l) => <li><span>{l.label}</span>{l.value}</li>)}</ul><a class={`btn ${p.featured ? "" : "out"}`} href={p.href}>{p.cta}</a></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <div class="head" data-rv><h2>Frequently asked questions</h2><p>Can't find an answer? <a href={contactHref("general")}>Talk to us</a>.</p></div>
+      <div>{FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap split" data-rv>
+        <div><h2>{CLOSING.title}</h2><p>{CLOSING.text}</p></div>
+        <div class="ctas"><a class="btn white" href={CLOSING.primary.href}>{CLOSING.primary.label}</a><a class="btn ghost" href={contactHref("hosted")}>Contact sales</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <a class="logo" href="/lab"><i></i>DashCommerce</a>
+    {FOOTER.map((c) => <div><b>{c.h}</b>{c.links.map(([l, h]) => <a href={h}>{l}</a>)}</div>)}
+  </footer>
+</div>
+
+<script>
+  // Count numbers up once they scroll into view.
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target as HTMLElement, raw = el.dataset.count ?? "", m = raw.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      const end = +m[1], suf = m[2], t0 = performance.now();
+      const tick = (t: number) => { const p = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - (1 - p) ** 3)) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }));
+    document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .v { --ink: #0b1f44; --dim: #4a5a78; --line: #dde4ee; --soft: #f4f7fb; --blue: #1d5ae0; background: #fff; color: var(--ink); font: 400 16px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+  .dim { color: var(--dim); }
+  .top { background: var(--soft); text-align: center; font-size: 14px; padding: 8px 16px; color: var(--dim); } .top a { color: var(--blue); font-weight: 600; }
+  .nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; padding: 0 max(16px, 4vw); height: 64px; background: #fff; border-bottom: 1px solid var(--line); }
+  .logo { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 19px; text-decoration: none; }
+  .logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--blue); box-shadow: inset -6px -6px 0 #ffb020; }
+  .links { display: flex; gap: 4px; align-items: center; height: 100%; margin-right: auto; font-weight: 500; }
+  .links > a, .mega > button { padding: 8px 12px; border-radius: 6px; text-decoration: none; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .links > a:hover, .mega > button:hover { background: var(--soft); }
+  .mega { height: 100%; display: flex; align-items: center; }
+  .panel { position: absolute; left: 0; right: 0; top: 64px; display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 32px; padding: 32px max(16px, 6vw); background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px -20px rgba(11,31,68,.2); opacity: 0; visibility: hidden; transition: opacity .15s; }
+  .mega:hover .panel, .mega:focus-within .panel { opacity: 1; visibility: visible; }
+  .panel a { display: grid; padding: 8px 10px; margin: 0 -10px; border-radius: 6px; text-decoration: none; } .panel a:hover { background: var(--soft); }
+  .panel a span, .promo span { color: var(--dim); font-size: 14px; }
+  .ph { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+  .promo { background: var(--soft); border-radius: 10px; padding: 20px; display: grid; gap: 6px; align-content: start; } .promo a { color: var(--blue); font-weight: 600; margin: 8px 0 0; padding: 0; }
+  .txt { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; border: 1px solid var(--blue); transition: background .15s; }
+  .btn:hover { background: #164bc0; } .btn.out { background: #fff; color: var(--blue); } .btn.out:hover { background: var(--soft); }
+  .btn.white { background: #fff; color: var(--ink); border-color: #fff; } .btn.ghost { background: transparent; border-color: rgba(255,255,255,.5); }
+  .menu { display: none; margin-left: auto; position: relative; }
+  .menu summary { padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; font-weight: 600; }
+  .sheet { position: fixed; left: 0; right: 0; top: 101px; background: #fff; border-bottom: 1px solid var(--line); padding: 8px max(16px, 4vw) 20px; display: grid; box-shadow: 0 20px 30px -20px rgba(11,31,68,.3); }
+  .sheet a { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; } .sheet .btn { margin-top: 14px; border: 0; }
+  @media (max-width: 960px) { .links, .hide-m { display: none; } .menu { display: block; } }
+
+  .hero { padding: clamp(48px, 7vw, 88px) 0; background: linear-gradient(180deg, #fff, var(--soft)); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  h1 { display: grid; gap: 14px; }
+  .kick { font-size: 15px; font-weight: 600; color: var(--blue); }
+  .big { font-weight: 700; font-size: clamp(2.4rem, 5.4vw, 4rem); line-height: 1.06; letter-spacing: -.025em; }
+  .lede { margin-top: 18px; color: var(--dim); font-size: 18px; max-width: 540px; }
+  .signup { display: flex; margin-top: 26px; max-width: 480px; border: 1px solid #b9c5d8; border-radius: 8px; overflow: hidden; background: #fff; }
+  .signup input[type=email] { flex: 1; min-width: 0; border: 0; padding: 14px; font: inherit; } .signup input:focus { outline: none; } .signup:focus-within { box-shadow: 0 0 0 3px rgba(29,90,224,.25); }
+  .signup button { border: 0; background: var(--blue); color: #fff; font: 600 16px "IBM Plex Sans"; padding: 0 20px; cursor: pointer; white-space: nowrap; }
+  .note { color: var(--dim); font-size: 14px; margin-top: 12px; } .note a { color: var(--blue); font-weight: 600; }
+  .dash { position: relative; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgba(11,31,68,.3); --ua: #1d5ae0; --ul: #e3e8f0; }
+  .call { position: absolute; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 6px; white-space: nowrap; animation: pop .5s 1s both; }
+  .call::before { content: ""; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #ffb020; box-shadow: 0 0 0 4px rgba(255,176,32,.3); }
+  .c1 { right: -14px; top: 14%; } .c1::before { left: -18px; top: 12px; }
+  .c2 { left: -24px; bottom: 16%; animation-delay: 1.3s; } .c2::before { right: -18px; top: 12px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } .call { display: none; } }
+
+  .numbers { background: var(--ink); color: #fff; }
+  .numbers .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .numbers div { padding: 32px 16px; text-align: center; display: grid; } .numbers b { font-size: 44px; font-weight: 700; letter-spacing: -.02em; color: #7fb0ff; } .numbers span { color: #c3cee2; }
+  @media (max-width: 760px) { .numbers .wrap { grid-template-columns: 1fr 1fr; } }
+  section.wrap, .trust, .pricing { margin-top: clamp(72px, 9vw, 112px); }
+  .eyebrow { color: var(--blue); font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  h2 { font-weight: 700; font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.12; letter-spacing: -.02em; margin-top: 8px; }
+  .head { max-width: 700px; margin-bottom: 40px; } .head p:not(.eyebrow) { color: var(--dim); margin-top: 12px; font-size: 17px; } .head a { color: var(--blue); font-weight: 600; }
+  .center { text-align: center; margin-inline: auto; }
+  .split .dim { margin-top: 12px; font-size: 17px; }
+  .feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .feats article { border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; gap: 8px; align-content: start; transition: box-shadow .2s; }
+  .feats article:hover { box-shadow: 0 12px 30px -16px rgba(11,31,68,.3); }
+  .ico { width: 40px; height: 40px; border-radius: 8px; background: #e8efff; color: var(--blue); display: grid; place-items: center; }
+  .feats h3 { font-size: 18px; margin-top: 8px; line-height: 1.3; } .feats p { color: var(--dim); font-size: 15px; } .feats a { color: var(--blue); font-weight: 600; font-size: 15px; text-decoration: none; margin-top: 6px; }
+  .also { margin-top: 24px; color: var(--dim); font-size: 15px; }
+  .trust { background: var(--soft); padding: clamp(56px, 8vw, 96px) 0; }
+  .badges { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .badges li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-weight: 600; display: flex; gap: 10px; align-items: center; }
+  .badges span { width: 24px; height: 24px; border-radius: 50%; background: #dff5e8; color: #157a43; display: grid; place-items: center; font-size: 13px; flex: none; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
+  .case { border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 4px; }
+  .case ul { display: grid; gap: 6px; margin-bottom: 18px; } .case li { padding-left: 22px; position: relative; } .case li::before { content: "✓"; position: absolute; left: 0; color: #157a43; font-weight: 700; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: s; }
+  .steps li { border-top: 3px solid var(--blue); padding-top: 20px; } .steps span { color: var(--blue); font-weight: 600; font-size: 14px; } .steps h3 { font-size: 19px; margin: 6px 0; } .steps p { color: var(--dim); }
+  pre { background: var(--ink); color: #dfe7f5; border-radius: 12px; padding: 24px; overflow-x: auto; font: 13.5px/1.8 "IBM Plex Mono", ui-monospace, monospace; } pre .c { color: #8193b3; } pre em { color: #7fb0ff; font-style: normal; }
+  .pricing { background: var(--soft); padding: clamp(56px, 8vw, 96px) 0; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .plan { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; display: grid; gap: 8px; align-content: start; }
+  .plan.feat { border: 2px solid var(--blue); box-shadow: 0 20px 40px -20px rgba(29,90,224,.4); }
+  .rec { position: absolute; top: -12px; left: 24px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .plan h3 { font-size: 18px; } .plan b { font-size: 40px; letter-spacing: -.02em; } .plan b small { font-size: 15px; color: var(--dim); font-weight: 500; } .plan > p { color: var(--dim); font-size: 15px; }
+  .plan ul { display: grid; gap: 6px; padding: 14px 0; margin: 4px 0 8px; border-top: 1px solid var(--line); font-size: 14px; } .plan li { display: flex; justify-content: space-between; gap: 8px; } .plan li span { color: var(--dim); }
+  .faq { max-width: 860px; }
+  .faq details { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; } .faq summary { padding: 16px 20px; font-weight: 600; } .faq summary::after { content: "▾"; float: right; color: var(--blue); } .faq p { color: var(--dim); padding: 0 20px 16px; }
+  .closing { margin-top: clamp(72px, 9vw, 112px); background: linear-gradient(120deg, var(--blue), #3b2bd6); color: #fff; padding: 64px 0; }
+  .closing p { color: #dfe6ff; margin-top: 8px; font-size: 18px; } .closing .ctas { justify-content: flex-end; margin: 0; }
+  .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 24px; padding-top: 56px; padding-bottom: 120px; font-size: 15px; }
+  .foot div { display: grid; gap: 8px; align-content: start; } .foot div a { color: var(--dim); text-decoration: none; }
+  @media (max-width: 960px) { .feats, .plans { grid-template-columns: 1fr 1fr; } .closing .ctas { justify-content: flex-start; } }
+  @media (max-width: 680px) { .feats, .plans, .steps, .badges { grid-template-columns: 1fr; } .foot { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,179 @@
+---
+/** 09 Scroll story: huge type, one idea per screen, the product pinned and scrubbed as you scroll. */
+import { Image } from "astro:assets";
+import demo from "../../assets/dashcommerce-demo-storefront.webp";
+import AdminMock from "./AdminMock.astro";
+import { CHIPS, CLOSING, DEV, FAQS, FEATURES, FEATURES_INTRO, FOOTER, HERO, MIGRATE, NAV, PRICING, STATS, STEPS, USES } from "../../lib/landing";
+---
+
+<div class="v">
+  <header class="bar">
+    <a class="logo" href="/lab">DashCommerce</a>
+    <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <a class="btn small" href={HERO.primary.href}>{HERO.primary.label}</a>
+    <details class="menu" data-menu><summary aria-label="Menu">⋯</summary>
+      <div class="sheet">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</div></details>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1><span class="kick">{HERO.kicker}</span><span class="big">{HERO.title}</span></h1>
+      <p class="lede">{HERO.lede}</p>
+      <div class="ctas"><a class="btn" href={HERO.primary.href}>{HERO.primary.label}</a><a class="lnk" href={HERO.secondary.href}>{HERO.secondary.label} ›</a></div>
+      <p class="note">{HERO.note}</p>
+    </section>
+
+    <!-- Pinned product: scales up and settles as the section scrolls past. A rendered hero video (HyperFrames or Remotion) would replace the still here. -->
+    <section class="pin" aria-label="The storefront">
+      <div class="stick">
+        <figure class="render"><Image src={demo} alt="A storefront running on DashCommerce" widths={[640, 1200, 1800]} sizes="(min-width: 1200px) 1100px, 92vw" loading="eager" fetchpriority="high" /></figure>
+        <p class="cap">Your storefront. Your domain. Your Stripe account.</p>
+      </div>
+    </section>
+
+    <section class="scene light" id="features">
+      <p class="eyebrow" data-rv>{FEATURES_INTRO.eyebrow}</p>
+      <h2 class="huge" data-rv>{FEATURES_INTRO.title}</h2>
+      <p class="sub" data-rv>{FEATURES_INTRO.text}</p>
+    </section>
+
+    {FEATURES.map((f, i) => (
+      <section class={`scene feature ${i % 2 ? "light" : ""}`}>
+        <div class="fwrap">
+          <div data-rv><p class="eyebrow">{f.eyebrow}</p><h2>{f.title}</h2><p class="sub">{f.text}</p></div>
+          {i === 1 ? <div class="screen" data-rv style="--rd:120ms"><AdminMock rows={3} /></div> : <p class="giant" data-rv style="--rd:120ms" aria-hidden="true">{["Pay", "", "∞", "Split"][i]}</p>}
+        </div>
+      </section>
+    ))}
+
+    {STATS.map((s, i) => (
+      <section class={`scene number ${i % 2 ? "light" : ""}`}>
+        <p class="num" data-rv>{s.k}</p><p class="sub" data-rv>{s.v}</p>
+      </section>
+    ))}
+
+    <section class="scene light chips-scene">
+      <h2 data-rv>And everything else.</h2>
+      <ul class="chips" data-rv>{CHIPS.map((c) => <li>{c}</li>)}</ul>
+    </section>
+
+    <section class="scene">
+      <p class="eyebrow" data-rv>{MIGRATE.eyebrow}</p>
+      <h2 class="huge" data-rv>{MIGRATE.title}</h2>
+      <p class="sub" data-rv>{MIGRATE.text}</p>
+      <div class="ctas" data-rv><a class="btn" href={MIGRATE.primary.href}>{MIGRATE.primary.label}</a><a class="lnk" href={MIGRATE.secondary.href}>{MIGRATE.secondary.label} ›</a></div>
+      <p class="note" data-rv>{MIGRATE.note}</p>
+    </section>
+
+    <section class="scene light steps-scene">
+      <h2 data-rv>From first install to first sale.</h2>
+      <ol class="steps">{STEPS.map((s, i) => <li data-rv style={`--rd:${i * 120}ms`}><span>{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </section>
+
+    <section class="scene uses-scene">
+      <h2 data-rv>What do you sell?</h2>
+      <ul class="uses">{USES.map((u) => <li data-rv><a href={u.href}><b>{u.t}</b><span>{u.d}</span><em>Learn more ›</em></a></li>)}</ul>
+    </section>
+
+    <section class="scene light dev">
+      <p class="eyebrow" data-rv>{DEV.eyebrow}</p>
+      <h2 data-rv>{DEV.title}</h2>
+      <p class="sub" data-rv>{DEV.text}</p>
+      <p class="cmd" data-rv><code>{DEV.install}</code></p>
+      <div class="ctas" data-rv><a class="btn" href={DEV.primary.href}>{DEV.primary.label}</a><a class="lnk" href={DEV.secondary.href}>{DEV.secondary.label} ›</a></div>
+    </section>
+
+    <section class="scene pricing">
+      <h2 data-rv>{PRICING.title}</h2>
+      <p class="sub" data-rv>{PRICING.text}</p>
+      <div class="plans" data-rv>
+        <a href={PRICING.self.href}><span>{PRICING.self.name}</span><b>{PRICING.self.price}</b><small>{PRICING.self.note}</small></a>
+        {PRICING.plans.map((p) => <a class={p.featured ? "feat" : ""} href={p.href}><span>{p.name}</span><b>{p.price}</b><small>per month · {p.note}</small></a>)}
+      </div>
+    </section>
+
+    <section class="scene light faq">
+      <h2 data-rv>Questions.</h2>
+      <div>{FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="scene closing">
+      <h2 class="huge" data-rv>{CLOSING.title}</h2>
+      <p class="sub" data-rv>{CLOSING.text}</p>
+      <div class="ctas" data-rv><a class="btn" href={CLOSING.primary.href}>{CLOSING.primary.label}</a><a class="lnk" href={CLOSING.secondary.href}>{CLOSING.secondary.label} ›</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="fgrid">{FOOTER.map((c) => <div><b>{c.h}</b>{c.links.map(([l, h]) => <a href={h}>{l}</a>)}</div>)}</div>
+    <p>DashCommerce · MIT licensed · v{DEV.version}</p>
+  </footer>
+</div>
+
+<style>
+  .v { --dim: #a1a1a6; --blue: #2997ff; background: #000; color: #f5f5f7; font: 400 17px/1.55 Inter, system-ui, sans-serif; }
+  h1, h2, .num, .giant, .logo, .plans b { font-family: Outfit, Inter, sans-serif; }
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px; height: 52px; padding: 0 max(16px, 4vw); background: rgba(22,22,23,.8); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); font-size: 13px; }
+  .logo { font-weight: 600; font-size: 17px; text-decoration: none; margin-right: auto; }
+  .links { display: flex; gap: 24px; } .links a { color: #d2d2d7; text-decoration: none; } .links a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 999px; background: #0071e3; color: #fff; text-decoration: none; font-weight: 500; transition: background .2s; }
+  .btn:hover { background: #0077ed; } .btn.small { padding: 5px 12px; font-size: 13px; }
+  .lnk { color: var(--blue); text-decoration: none; font-size: 18px; } .lnk:hover { text-decoration: underline; }
+  .light .lnk { color: #0066cc; }
+  .menu { display: none; position: relative; }
+  .menu summary { font-size: 22px; line-height: 1; padding: 4px 8px; }
+  .sheet { position: fixed; left: 0; right: 0; top: 52px; background: rgba(22,22,23,.97); padding: 12px max(16px, 6vw) 32px; display: grid; font: 600 26px Outfit; }
+  .sheet a { padding: 10px 0; text-decoration: none; }
+  @media (max-width: 760px) { .links { display: none; } .menu { display: block; } }
+
+  .hero { text-align: center; padding: clamp(72px, 12vw, 150px) max(16px, 4vw) 0; }
+  h1 { display: grid; gap: 18px; justify-items: center; }
+  .kick { font: 500 17px Inter, sans-serif; color: var(--dim); }
+  .big { font-weight: 700; font-size: clamp(3.2rem, 10vw, 8.4rem); line-height: .92; letter-spacing: -.045em; max-width: 11ch; background: linear-gradient(180deg, #fff 40%, #a1a1a6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { max-width: 680px; margin: 28px auto 0; color: var(--dim); font-size: 21px; line-height: 1.45; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-items: center; margin-top: 32px; }
+  .note { color: #86868b; font-size: 14px; margin-top: 16px; }
+
+  .pin { height: 220vh; position: relative; margin-top: 64px; view-timeline: --pin block; }
+  .stick { position: sticky; top: 52px; height: calc(100vh - 52px); display: grid; place-items: center; align-content: center; gap: 24px; overflow: hidden; padding: 0 max(16px, 4vw); }
+  .render { width: min(1100px, 100%); border-radius: 22px; overflow: hidden; box-shadow: 0 0 120px rgba(255,176,32,.15); animation: grow linear both; animation-timeline: --pin; animation-range: entry 40% contain 40%; }
+  .render img { width: 100%; }
+  @keyframes grow { from { transform: scale(.62) translateY(10vh); border-radius: 40px; filter: brightness(.5); } to { transform: none; filter: none; } }
+  .cap { font: 600 clamp(1.3rem, 2.6vw, 2rem)/1.2 Outfit; letter-spacing: -.02em; text-align: center; color: var(--dim); animation: fade linear both; animation-timeline: --pin; animation-range: contain 30% contain 60%; }
+  @keyframes fade { from { opacity: 0; transform: translateY(20px); } }
+  @supports not (animation-timeline: view()) { .pin { height: auto; } .stick { position: static; height: auto; padding-block: 40px; } }
+
+  .scene { min-height: 90vh; display: grid; align-content: center; justify-items: center; text-align: center; padding: clamp(80px, 12vw, 160px) max(16px, 6vw); }
+  .scene.light { background: #f5f5f7; color: #1d1d1f; } .light .sub { color: #6e6e73; } .light .eyebrow { color: #bf4800; }
+  .eyebrow { color: #ff9f0a; font-weight: 600; font-size: 19px; }
+  h2 { font-weight: 700; font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1; letter-spacing: -.04em; max-width: 16ch; margin-top: 10px; }
+  h2.huge { font-size: clamp(3rem, 9vw, 7.4rem); max-width: 12ch; }
+  .sub { color: var(--dim); font-size: clamp(19px, 2vw, 24px); line-height: 1.4; max-width: 640px; margin-top: 22px; }
+  [data-rv] { --ry: 60px; }
+  .feature { text-align: left; }
+  .fwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; max-width: 1180px; width: 100%; }
+  .giant { font-weight: 800; font-size: clamp(6rem, 18vw, 15rem); line-height: .8; letter-spacing: -.06em; text-align: center; background: linear-gradient(135deg, #ffb020, #ff375f 60%, #bf5af2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .screen { border-radius: 18px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.4); --ua: #0071e3; }
+  .number { min-height: 70vh; } .num { font-weight: 800; font-size: clamp(7rem, 26vw, 20rem); line-height: .85; letter-spacing: -.06em; }
+  .number.light .num { color: #1d1d1f; } .number:not(.light) .num { background: linear-gradient(180deg, #fff, #555); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; max-width: 900px; } .chips li { font: 600 clamp(18px, 2.4vw, 28px) Outfit; letter-spacing: -.02em; color: #1d1d1f; } .chips li:not(:last-child)::after { content: " ·"; color: #c7c7cc; }
+  .steps, .uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 56px; max-width: 1100px; text-align: left; }
+  .steps span { font: 800 72px/1 Outfit; color: #d2d2d7; } .steps h3 { font-size: 22px; margin: 12px 0 6px; } .steps p { color: #6e6e73; }
+  .uses { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .uses a { display: grid; gap: 6px; padding: 28px; height: 100%; border-radius: 22px; background: #1d1d1f; text-decoration: none; transition: transform .3s; }
+  .uses a:hover { transform: scale(1.02); } .uses b { font: 600 24px/1.1 Outfit; } .uses span { color: var(--dim); } .uses em { font-style: normal; color: var(--blue); margin-top: 18px; }
+  .cmd code { display: inline-block; margin-top: 28px; padding: 14px 22px; border-radius: 14px; background: #1d1d1f; color: #f5f5f7; font: 16px ui-monospace, monospace; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 56px; width: min(1100px, 100%); text-align: left; }
+  .plans a { display: grid; gap: 6px; padding: 28px; border-radius: 22px; background: #1d1d1f; text-decoration: none; }
+  .plans a.feat { background: linear-gradient(160deg, #2a2a2d, #1d1d1f); box-shadow: inset 0 0 0 1px #ffb020; }
+  .plans span { font-weight: 600; } .plans b { font-size: 52px; font-weight: 700; letter-spacing: -.04em; line-height: 1; margin-top: 14px; } .plans small { color: var(--dim); font-size: 14px; }
+  .faq > div { width: min(780px, 100%); margin-top: 40px; text-align: left; }
+  .faq details { border-bottom: 1px solid #d2d2d7; } .faq summary { padding: 22px 0; font: 600 21px Outfit; } .faq summary::after { content: "+"; float: right; color: #6e6e73; } .faq details[open] summary::after { content: "−"; } .faq p { color: #6e6e73; padding-bottom: 22px; }
+  .closing { background: radial-gradient(60% 50% at 50% 100%, rgba(255,159,10,.25), transparent), #000; }
+  .foot { background: #f5f5f7; color: #6e6e73; font-size: 13px; padding: 40px max(16px, 6vw) 120px; }
+  .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto 32px; padding-bottom: 24px; border-bottom: 1px solid #d2d2d7; }
+  .fgrid div { display: grid; gap: 8px; align-content: start; } .fgrid b { color: #1d1d1f; } .fgrid a { text-decoration: none; }
+  .foot > p { max-width: 980px; margin: 0 auto; }
+  @media (max-width: 860px) { .fwrap, .steps { grid-template-columns: 1fr; } .uses, .plans { grid-template-columns: 1fr 1fr; } .feature { text-align: center; } }
+  @media (max-width: 520px) { .uses, .plans { grid-template-columns: 1fr; } .fgrid { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,200 @@
+---
+/** 03 Gradient wave: a moving diagonal gradient, layered screens, slanted bands and code. */
+import { Image } from "astro:assets";
+import demo from "../../assets/dashcommerce-demo-storefront.webp";
+import AdminMock from "./AdminMock.astro";
+import CodeLines from "./CodeLines.astro";
+import { CHIPS, CLOSING, DEV, FAQS, FEATURES, FEATURES_INTRO, FOOTER, HERO, MIGRATE, NAV, PRICING, STATS, STEPS, USES } from "../../lib/landing";
+---
+
+<div class="v">
+  <div class="mesh" aria-hidden="true"><i></i></div>
+  <header class="nav">
+    <a class="logo" href="/lab"><i></i>dashcommerce</a>
+    <nav class="links" aria-label="Main">
+      <div class="dd"><button type="button">Products ▾</button>
+        <div class="dd-card">{FEATURES.map((f) => <a href="#features"><b>{f.eyebrow}</b><span>{f.title}</span></a>)}</div></div>
+      {NAV.slice(1).map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <a class="btn navy hide-m" href={HERO.primary.href}>{HERO.primary.label} →</a>
+    <details class="menu" data-menu><summary>Menu</summary>
+      <div class="sheet">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a class="btn navy" href={HERO.primary.href}>{HERO.primary.label} →</a></div></details>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="copy">
+        <h1><span class="kick">{HERO.kicker}</span><span class="big">{HERO.title}</span></h1>
+        <p class="lede">{HERO.lede}</p>
+        <div class="ctas"><a class="btn navy" href={HERO.primary.href}>{HERO.primary.label} →</a><a class="btn link" href={HERO.secondary.href}>{HERO.secondary.label} ›</a></div>
+        <p class="note">{HERO.note}</p>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="desk"><AdminMock rows={3} /></div>
+        <div class="phone"><Image src={demo} alt="" widths={[360, 720]} sizes="220px" loading="eager" /><div class="pay"><span>Folded Linen Scarf</span><b>€84.00</b><i> Pay</i></div></div>
+      </div>
+    </section>
+
+    <section class="wrap stats" id="features">{STATS.map((s) => <div data-rv><b>{s.k}</b><span>{s.v}</span></div>)}</section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="head" data-rv><p class="eyebrow">{FEATURES_INTRO.eyebrow}</p><h2>{FEATURES_INTRO.title}</h2><p>{FEATURES_INTRO.text}</p></div>
+        <div class="cards">{FEATURES.map((f, i) => <article data-rv style={`--rd:${i * 70}ms`}><span class="dot" style={`--h:${i * 60 + 330}`}></span><h3>{f.title}</h3><p>{f.text}</p></article>)}</div>
+        <ul class="chips">{CHIPS.map((c) => <li>{c}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap two">
+      <div data-rv><p class="eyebrow">{DEV.eyebrow}</p><h2>{DEV.title}</h2><p class="dim">{DEV.text}</p>
+        <div class="ctas"><a class="btn navy" href={DEV.primary.href}>{DEV.primary.label} →</a><a class="btn link" href={DEV.secondary.href}>{DEV.secondary.label} ›</a></div></div>
+      <div class="code" data-rv style="--rd:80ms"><div class="tabs"><span class="on">Terminal</span><span>astro.config.mjs</span></div>
+        <pre><code><CodeLines /></code></pre></div>
+    </section>
+
+    <section class="band dark">
+      <div class="wrap two">
+        <div data-rv><p class="eyebrow">{MIGRATE.eyebrow}</p><h2>{MIGRATE.title}</h2><p>{MIGRATE.text}</p>
+          <div class="ctas"><a class="btn white" href={MIGRATE.primary.href}>{MIGRATE.primary.label} →</a><a class="btn link light" href={MIGRATE.secondary.href}>{MIGRATE.secondary.label} ›</a></div><p class="note">{MIGRATE.note}</p></div>
+        <ul class="moves" data-rv style="--rd:80ms">{MIGRATE.moves.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">Getting started</p><h2>From first install to first sale.</h2></div>
+      <ol class="steps">{STEPS.map((s, i) => <li data-rv style={`--rd:${i * 80}ms`}><span>{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">For every kind of store</p><h2>What do you sell?</h2></div>
+      <ul class="uses">{USES.map((u) => <li data-rv><a href={u.href}><em>{u.tag}</em><b>{u.t}</b><span>{u.d}</span></a></li>)}</ul>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="head" data-rv><p class="eyebrow">{PRICING.eyebrow}</p><h2>{PRICING.title}</h2><p>{PRICING.text}</p></div>
+        <div class="plans">
+          <a href={PRICING.self.href} data-rv><span>{PRICING.self.name}</span><b>{PRICING.self.price}</b><small>{PRICING.self.note}</small></a>
+          {PRICING.plans.map((p, i) => <a class={p.featured ? "feat" : ""} href={p.href} data-rv style={`--rd:${(i + 1) * 60}ms`}><span>{p.name}</span><b>{p.price}<small>/mo</small></b><small>{p.note}</small></a>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <h2 data-rv>Questions</h2>
+      <div class="qgrid">{FAQS.map((f) => <div data-rv><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap" data-rv><h2>{CLOSING.title}</h2><p>{CLOSING.text}</p>
+        <div class="ctas"><a class="btn white" href={CLOSING.primary.href}>{CLOSING.primary.label} →</a><a class="btn link light" href={CLOSING.secondary.href}>{CLOSING.secondary.label} ›</a></div></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <a class="logo" href="/lab"><i></i>dashcommerce</a>
+    {FOOTER.map((c) => <div><b>{c.h}</b>{c.links.map(([l, h]) => <a href={h}>{l}</a>)}</div>)}
+  </footer>
+</div>
+
+<style>
+  .v { --navy: #0a2540; --dim: #425466; --line: #e3e8ee; --soft: #f6f9fc; --violet: #635bff; position: relative; background: #fff; color: var(--navy); font: 400 16px/1.6 Inter, system-ui, sans-serif; overflow: hidden; }
+  h1, h2, h3, .logo, .big { font-family: Sora, Inter, sans-serif; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(16px, 4vw); position: relative; }
+  .dim { color: var(--dim); }
+  .mesh { position: absolute; inset: -160px -10% auto; height: 760px; transform: skewY(-10deg); transform-origin: 0 0; overflow: hidden; z-index: 0; }
+  .mesh i { position: absolute; inset: -40%; background: conic-gradient(from 200deg at 40% 50%, #ff8a5b, #ff5ca8, #7b61ff, #2fd3c2, #ffcb57, #ff8a5b); filter: blur(60px) saturate(1.2); animation: spin 22s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .nav { position: relative; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 18px max(16px, 4vw); max-width: 1240px; margin: 0 auto; color: #fff; font-weight: 500; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; letter-spacing: -.03em; text-decoration: none; }
+  .logo i { width: 18px; height: 18px; border-radius: 5px; background: #fff; }
+  .links { display: flex; gap: 26px; align-items: center; margin-right: auto; }
+  .links a { text-decoration: none; opacity: .92; } .links a:hover { opacity: 1; }
+  .dd { position: relative; } .dd button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 8px 0; }
+  .dd-card { position: absolute; left: -20px; top: 100%; width: 460px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 12px; background: #fff; color: var(--navy); border-radius: 14px; box-shadow: 0 30px 60px -12px rgba(50,50,93,.3), 0 18px 36px -18px rgba(0,0,0,.3); opacity: 0; visibility: hidden; transform: translateY(6px) rotateX(-10deg); transform-origin: top; transition: .2s; }
+  .dd:hover .dd-card, .dd:focus-within .dd-card { opacity: 1; visibility: visible; transform: none; }
+  .dd-card a { display: grid; gap: 2px; padding: 12px; border-radius: 10px; font-size: 14px; opacity: 1; }
+  .dd-card a:hover { background: var(--soft); }
+  .dd-card span { color: var(--dim); font-weight: 400; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .2s, background .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.navy { background: var(--navy); color: #fff; }
+  .btn.white { background: #fff; color: var(--navy); }
+  .btn.link { padding-inline: 4px; color: var(--violet); } .btn.link.light { color: #fff; }
+  .menu { display: none; margin-left: auto; position: relative; }
+  .menu summary { background: rgba(255,255,255,.22); border-radius: 999px; padding: 8px 16px; backdrop-filter: blur(6px); }
+  .sheet { position: absolute; right: 0; top: calc(100% + 10px); width: min(320px, 88vw); background: #fff; color: var(--navy); border-radius: 16px; padding: 10px; display: grid; box-shadow: 0 30px 60px -12px rgba(50,50,93,.35); }
+  .sheet a { padding: 12px; text-decoration: none; border-radius: 10px; } .sheet .btn { justify-content: center; margin-top: 6px; }
+  @media (max-width: 860px) { .links, .hide-m { display: none; } .menu { display: block; } }
+
+  section.hero { margin-top: 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: clamp(48px, 7vw, 96px); z-index: 1; }
+  h1 { display: grid; gap: 16px; }
+  .kick { font: 600 15px Inter, sans-serif; color: var(--navy); }
+  .big { font-weight: 700; font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1.02; letter-spacing: -.04em; mix-blend-mode: multiply; }
+  .lede { margin-top: 22px; font-size: 18px; color: var(--navy); max-width: 540px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; align-items: center; }
+  .note { margin-top: 12px; font-size: 14px; color: var(--dim); }
+  .stack { position: relative; height: 440px; }
+  .desk { position: absolute; inset: 30px 0 40px 70px; border-radius: 14px; background: #fff; box-shadow: 0 50px 100px -20px rgba(50,50,93,.35), 0 30px 60px -30px rgba(0,0,0,.4); --ua: #635bff; animation: drift 9s ease-in-out infinite; }
+  .phone { position: absolute; left: 0; bottom: 0; width: 210px; border-radius: 30px; background: #fff; padding: 10px; box-shadow: 0 50px 100px -20px rgba(50,50,93,.45), 0 30px 60px -30px rgba(0,0,0,.5); animation: drift 9s ease-in-out -4s infinite reverse; }
+  .phone img { border-radius: 20px; aspect-ratio: 4/5; object-fit: cover; object-position: top; }
+  .pay { display: grid; gap: 2px; padding: 12px 6px 4px; font-size: 13px; color: var(--dim); }
+  .pay b { color: var(--navy); font-size: 16px; } .pay i { font-style: normal; text-align: center; background: var(--navy); color: #fff; border-radius: 8px; padding: 8px; margin-top: 8px; font-weight: 600; }
+  @keyframes drift { 50% { transform: translateY(-12px); } }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .stack { height: 360px; } .desk { inset: 0 0 60px 60px; } .phone { width: 160px; } }
+  @media (max-width: 520px) { .stack { height: 320px; } .desk { left: 30px; } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 88px; }
+  .stats div { border-left: 2px solid var(--violet); padding-left: 16px; display: grid; }
+  .stats b { font: 700 34px/1.1 Sora; letter-spacing: -.03em; } .stats span { color: var(--dim); font-size: 14px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  .band { position: relative; margin-top: 120px; padding: 140px 0; isolation: isolate; }
+  .band::before { content: ""; position: absolute; inset: 0; background: var(--soft); transform: skewY(-6deg); z-index: -1; }
+  .band.dark { color: #fff; } .band.dark::before { background: var(--navy); }
+  .band.dark p { color: #adbdcc; } .band.dark .eyebrow { color: #80e9ff; }
+  section.wrap { margin-top: 120px; }
+  .eyebrow { color: var(--violet); font-weight: 600; font-size: 15px; }
+  h2 { font-weight: 700; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.035em; margin-top: 10px; }
+  .head { max-width: 680px; margin-bottom: 48px; } .head p:not(.eyebrow) { margin-top: 14px; color: var(--dim); font-size: 17px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .cards article { background: #fff; border-radius: 14px; padding: 26px; box-shadow: 0 13px 27px -5px rgba(50,50,93,.18), 0 8px 16px -8px rgba(0,0,0,.2); transition: transform .25s; }
+  .cards article:hover { transform: translateY(-4px); }
+  .dot { display: block; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, hsl(var(--h) 90% 65%), hsl(calc(var(--h) + 40) 90% 60%)); }
+  .cards h3 { font-size: 18px; letter-spacing: -.02em; line-height: 1.25; margin: 22px 0 8px; } .cards p { color: var(--dim); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .chips li { background: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; box-shadow: 0 2px 5px -1px rgba(50,50,93,.15); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .two .dim { margin-top: 14px; }
+  .code { border-radius: 14px; background: var(--navy); overflow: hidden; box-shadow: 0 50px 100px -20px rgba(50,50,93,.35); }
+  .tabs { display: flex; gap: 2px; padding: 10px 10px 0; } .tabs span { color: #adbdcc; font-size: 13px; padding: 8px 14px; border-radius: 8px 8px 0 0; } .tabs .on { background: #0d2d4d; color: #fff; }
+  pre { margin: 0; background: #0d2d4d; color: #c3d1e6; padding: 22px; overflow-x: auto; font: 13.5px/1.8 "JetBrains Mono", ui-monospace, monospace; }
+  pre .c { color: #6f8aa6; } pre em { color: #2fd3c2; font-style: normal; }
+  .moves { display: grid; gap: 10px; }
+  .moves li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 14px 18px; padding-left: 44px; position: relative; }
+  .moves li::before { content: "✓"; position: absolute; left: 16px; color: #2fd3c2; font-weight: 700; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+  .steps span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #ff5ca8, #7b61ff); color: #fff; font-weight: 700; }
+  .steps h3 { font-size: 19px; margin: 18px 0 8px; } .steps p { color: var(--dim); }
+  .uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .uses a { display: grid; gap: 6px; padding: 24px; height: 100%; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; transition: box-shadow .25s, transform .25s; }
+  .uses a:hover { box-shadow: 0 13px 27px -5px rgba(50,50,93,.2); transform: translateY(-3px); }
+  .uses em { font-style: normal; color: var(--violet); font-weight: 600; font-size: 13px; } .uses b { font-size: 18px; margin-top: 12px; } .uses span { color: var(--dim); }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .plans a { display: grid; gap: 4px; background: #fff; border-radius: 14px; padding: 26px; text-decoration: none; box-shadow: 0 13px 27px -5px rgba(50,50,93,.15); }
+  .plans a.feat { background: var(--navy); color: #fff; } .plans a.feat small { color: #adbdcc; }
+  .plans span { font-weight: 600; } .plans b { font: 700 40px/1 Sora; letter-spacing: -.03em; margin-top: 14px; } .plans b small { font-size: 15px; } .plans small { color: var(--dim); }
+  .faq h2 { margin-bottom: 36px; }
+  .qgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .qgrid h3 { font-size: 17px; letter-spacing: -.01em; } .qgrid p { color: var(--dim); margin-top: 6px; }
+  .closing { position: relative; margin-top: 140px; padding: 120px 0; color: #fff; text-align: center; overflow: hidden; isolation: isolate; }
+  .closing::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 90deg, #ff8a5b, #ff5ca8, #7b61ff, #2fd3c2, #ff8a5b); filter: blur(60px); z-index: -2; animation: spin 26s linear infinite; }
+  .closing::after { content: ""; position: absolute; inset: 0; background: rgba(10,37,64,.55); z-index: -1; }
+  .closing p { margin-top: 12px; font-size: 18px; } .closing .ctas { justify-content: center; }
+  .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 24px; padding-top: 64px; padding-bottom: 120px; font-size: 14px; }
+  .foot div { display: grid; gap: 8px; align-content: start; } .foot div a { color: var(--dim); text-decoration: none; } .foot .logo i { background: var(--violet); }
+  @media (max-width: 960px) { .cards, .uses, .plans { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .two, .steps, .qgrid { grid-template-columns: 1fr; } .foot { grid-template-columns: 1fr 1fr; } .band { padding: 100px 0; } }
+  @media (max-width: 520px) { .cards, .uses, .plans { grid-template-columns: 1fr; } }
+</style>

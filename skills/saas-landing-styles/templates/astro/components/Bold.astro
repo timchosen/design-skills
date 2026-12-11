@@ -1,0 +1,186 @@
+---
+/** 05 Bold blocks: loud colour, thick outlines, hard shadows, stickers and a marquee. */
+import { Image } from "astro:assets";
+import demo from "../../assets/dashcommerce-demo-storefront.webp";
+import AdminMock from "./AdminMock.astro";
+import CodeLines from "./CodeLines.astro";
+import { CHIPS, CLOSING, DEV, FAQS, FEATURES, FEATURES_INTRO, FOOTER, HERO, MIGRATE, NAV, PRICING, STATS, STEPS, USES } from "../../lib/landing";
+const tints = ["#a5d8ff", "#ffb3c7", "#b8f2c9", "#ffd166"];
+---
+
+<div class="v">
+  <header class="navwrap">
+    <div class="navbox">
+      <a class="logo" href="/lab"><i></i>DASHCOMMERCE</a>
+      <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+      <a class="btn pink hide-m" href={HERO.primary.href}>{HERO.primary.label}</a>
+      <details class="menu" data-menu><summary>Menu</summary>
+        <div class="sheet">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a class="btn pink" href={HERO.primary.href}>{HERO.primary.label}</a></div></details>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="copy">
+        <h1><span class="kick">{HERO.kicker}</span><span class="big">{HERO.title}</span></h1>
+        <p class="lede">{HERO.lede}</p>
+        <div class="ctas"><a class="btn pink" href={HERO.primary.href}>{HERO.primary.label}</a><a class="btn white" href={HERO.secondary.href}>{HERO.secondary.label}</a></div>
+        <p class="note">{HERO.note}</p>
+      </div>
+      <div class="art">
+        <figure class="boxed shot"><Image src={demo} alt="A storefront running on DashCommerce" widths={[480, 900]} sizes="(min-width: 900px) 520px, 90vw" loading="eager" fetchpriority="high" /></figure>
+        <div class="boxed admin"><AdminMock rows={2} /></div>
+        <span class="sticker s1">0%<br />FEE</span>
+        <span class="sticker s2">MIT</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div>{[...CHIPS, ...CHIPS].map((c) => <span>{c} ✱</span>)}</div></div>
+    <ul class="sr-only">{CHIPS.map((c) => <li>{c}</li>)}</ul>
+
+    <section class="wrap stats" id="features">{STATS.map((s, i) => <div class="boxed" style={`background:${tints[i]}`} data-rv><b>{s.k}</b><span>{s.v}</span></div>)}</section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="tag">{FEATURES_INTRO.eyebrow}</p><h2>{FEATURES_INTRO.title}</h2><p>{FEATURES_INTRO.text}</p></div>
+      <div class="cards">{FEATURES.map((f, i) => <article class="boxed" style={`--t:${tints[i]}`} data-rv><span class="tag">{f.eyebrow}</span><h3>{f.title}</h3><p>{f.text}</p></article>)}</div>
+    </section>
+
+    <section class="pinkband">
+      <div class="wrap two">
+        <div data-rv><p class="tag dark">{MIGRATE.eyebrow}</p><h2>{MIGRATE.title}</h2><p>{MIGRATE.text}</p>
+          <div class="ctas"><a class="btn yellow" href={MIGRATE.primary.href}>{MIGRATE.primary.label}</a><a class="btn white" href={MIGRATE.secondary.href}>{MIGRATE.secondary.label}</a></div><p class="note">{MIGRATE.note}</p></div>
+        <ul class="moves" data-rv>{MIGRATE.moves.map((m) => <li class="boxed">✔ {m}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="tag">Getting started</p><h2>From first install to first sale.</h2></div>
+      <ol class="steps">{STEPS.map((s, i) => <li class="boxed" data-rv style={`--rd:${i * 80}ms`}><span>{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="tag">For every kind of store</p><h2>What do you sell?</h2></div>
+      <ul class="uses">{USES.map((u, i) => <li data-rv><a class="boxed" href={u.href} style={`background:${tints[i]}`}><em>{u.tag}</em><b>{u.t}</b><span>{u.d}</span><i>→</i></a></li>)}</ul>
+    </section>
+
+    <section class="wrap two">
+      <div data-rv><p class="tag">{DEV.eyebrow}</p><h2>{DEV.title}</h2><p>{DEV.text}</p>
+        <div class="ctas"><a class="btn pink" href={DEV.primary.href}>{DEV.primary.label}</a><a class="btn white" href={DEV.secondary.href}>{DEV.secondary.label} ↗</a></div></div>
+      <pre class="boxed" data-rv><code><CodeLines /></code></pre>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="tag">{PRICING.eyebrow}</p><h2>{PRICING.title}</h2><p>{PRICING.text}</p></div>
+      <div class="plans">
+        <a class="boxed" href={PRICING.self.href} data-rv><span>{PRICING.self.name}</span><b>{PRICING.self.price}</b><small>{PRICING.self.note}</small><i class="btn white">{PRICING.self.cta}</i></a>
+        {PRICING.plans.map((p) => <a class={`boxed ${p.featured ? "feat" : ""}`} href={p.href} data-rv>{p.featured && <em class="sticker s3">Popular</em>}<span>{p.name}</span><b>{p.price}<small>/mo</small></b><small>{p.note}</small><i class="btn pink">{p.cta}</i></a>)}
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <h2 data-rv>FAQ</h2>
+      <div>{FAQS.map((f) => <details class="boxed"><summary>{f.q}<span>+</span></summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="wrap" data-rv>
+      <div class="closing boxed"><h2>{CLOSING.title}</h2><p>{CLOSING.text}</p>
+        <div class="ctas"><a class="btn pink" href={CLOSING.primary.href}>{CLOSING.primary.label}</a><a class="btn white" href={CLOSING.secondary.href}>{CLOSING.secondary.label}</a></div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap fgrid">
+      <a class="logo" href="/lab"><i></i>DASHCOMMERCE</a>
+      {FOOTER.map((c) => <div><b>{c.h}</b>{c.links.map(([l, h]) => <a href={h}>{l}</a>)}</div>)}
+    </div>
+  </footer>
+</div>
+
+<style>
+  .v { --ink: #111; --y: #ffe14d; --pink: #ff5c8a; --sh: 6px 6px 0 var(--ink); background: var(--y); color: var(--ink); font: 500 17px/1.5 Archivo, system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+  .boxed { border: 3px solid var(--ink); box-shadow: var(--sh); background: #fff; }
+  .navwrap { position: sticky; top: 0; z-index: 20; padding: 14px max(16px, 4vw) 0; }
+  .navbox { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 24px; padding: 10px 10px 10px 18px; background: #fff; border: 3px solid var(--ink); box-shadow: var(--sh); }
+  .logo { display: flex; gap: 8px; align-items: center; font-weight: 900; font-stretch: 75%; font-size: 24px; text-decoration: none; letter-spacing: .01em; }
+  .logo i { width: 20px; height: 20px; background: var(--pink); border: 3px solid var(--ink); border-radius: 50%; }
+  .links { display: flex; gap: 22px; margin-left: auto; font-weight: 700; } .links a { text-decoration: none; } .links a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border: 3px solid var(--ink); font-weight: 800; text-decoration: none; text-transform: uppercase; letter-spacing: .02em; font-size: 15px; font-style: normal; box-shadow: 4px 4px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn:active { transform: translate(4px, 4px); box-shadow: none; }
+  .btn.pink { background: var(--pink); } .btn.white { background: #fff; } .btn.yellow { background: var(--y); }
+  .navbox .btn { box-shadow: none; padding: 10px 16px; }
+  .menu { display: none; margin-left: auto; position: relative; }
+  .menu summary { padding: 8px 14px; border: 3px solid var(--ink); font-weight: 800; text-transform: uppercase; }
+  .sheet { position: absolute; right: -13px; top: calc(100% + 16px); width: min(320px, 90vw); display: grid; background: #fff; border: 3px solid var(--ink); box-shadow: var(--sh); padding: 8px; }
+  .sheet a { padding: 12px; font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--ink); } .sheet .btn { margin-top: 8px; border-bottom-width: 3px; }
+  @media (max-width: 860px) { .links, .hide-m { display: none; } .menu { display: block; } }
+
+  .hero { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 7vw, 88px) max(16px, 4vw) 72px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  h1 { display: grid; gap: 14px; }
+  .kick { font-weight: 700; font-size: 16px; background: #fff; border: 3px solid var(--ink); padding: 4px 10px; justify-self: start; }
+  .big { font-weight: 900; font-stretch: 70%; font-size: clamp(3rem, 7vw, 6rem); line-height: .88; text-transform: uppercase; letter-spacing: -.01em; }
+  .lede { margin-top: 22px; font-size: 19px; max-width: 540px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+  .note { margin-top: 14px; font-weight: 700; font-size: 15px; }
+  .art { position: relative; min-height: 440px; }
+  .shot { position: absolute; inset: 0 12% 18% 0; overflow: hidden; transform: rotate(-2deg); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .admin { position: absolute; inset: 42% 0 0 22%; box-shadow: 10px 10px 0 var(--ink); --ua: var(--pink); --ul: #e9e9e9; transform: rotate(2deg); }
+  .sticker { position: absolute; display: grid; place-items: center; text-align: center; width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--ink); font: 900 22px/1 Archivo; font-stretch: 75%; animation: wob 3s ease-in-out infinite; }
+  .s1 { right: 0; top: -20px; background: #3dd68c; transform: rotate(12deg); } .s2 { left: -10px; bottom: 10px; width: 80px; height: 80px; background: var(--pink); animation-delay: -1.5s; }
+  .s3 { right: -14px; top: -18px; width: auto; height: auto; padding: 6px 12px; border-radius: 999px; font-size: 15px; background: #3dd68c; font-style: normal; }
+  @keyframes wob { 50% { transform: rotate(-8deg) scale(1.05); } }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } .art { min-height: 380px; } }
+
+  .marquee { background: var(--ink); color: var(--y); overflow: hidden; border-block: 3px solid var(--ink); padding: 14px 0; font-weight: 900; font-stretch: 75%; font-size: 26px; text-transform: uppercase; white-space: nowrap; }
+  .marquee div { display: inline-flex; gap: 28px; animation: slide 30s linear infinite; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  section.wrap, .pinkband { margin-top: clamp(72px, 9vw, 120px); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stats div { padding: 22px; display: grid; gap: 4px; }
+  .stats b { font: 900 54px/1 Archivo; font-stretch: 70%; }
+  .tag { display: inline-block; background: var(--ink); color: var(--y); padding: 4px 10px; font-weight: 800; text-transform: uppercase; font-size: 13px; letter-spacing: .04em; }
+  .tag.dark { background: var(--y); color: var(--ink); }
+  h2 { font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: .92; margin-top: 14px; }
+  .head { max-width: 760px; margin-bottom: 40px; } .head p:not(.tag) { margin-top: 16px; font-size: 19px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .cards article { padding: 28px; background: linear-gradient(var(--t) 0 10px, #fff 10px); transition: transform .15s; }
+  .cards article:hover { transform: translate(-3px, -3px) rotate(-.5deg); box-shadow: 9px 9px 0 var(--ink); }
+  .cards .tag { margin-top: 8px; } .cards h3 { font-size: 28px; font-weight: 900; font-stretch: 80%; line-height: 1; margin: 14px 0 10px; text-transform: uppercase; }
+  .pinkband { background: var(--pink); border-block: 3px solid var(--ink); padding: clamp(56px, 8vw, 96px) 0; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .two p:not(.tag):not(.note) { margin-top: 16px; font-size: 19px; }
+  .moves { display: grid; gap: 14px; } .moves li { padding: 14px 18px; font-weight: 800; }
+  .moves li:nth-child(odd) { transform: rotate(-1deg); } .moves li:nth-child(even) { transform: rotate(1deg); }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .steps li { padding: 26px; }
+  .steps span { display: grid; place-items: center; width: 56px; height: 56px; background: var(--y); border: 3px solid var(--ink); font: 900 32px/1 Archivo; font-stretch: 70%; }
+  .steps h3 { font-size: 24px; font-weight: 900; font-stretch: 80%; text-transform: uppercase; margin: 18px 0 8px; line-height: 1; }
+  .uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .uses a { position: relative; display: grid; gap: 6px; padding: 22px; height: 100%; text-decoration: none; transition: transform .15s; }
+  .uses a:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+  .uses em { font-style: normal; font-weight: 800; text-transform: uppercase; font-size: 13px; } .uses b { font-size: 24px; font-weight: 900; font-stretch: 80%; text-transform: uppercase; line-height: 1; margin-top: 30px; }
+  .uses i { position: absolute; right: 16px; top: 14px; font-style: normal; font-size: 26px; font-weight: 900; }
+  pre.boxed { padding: 24px; overflow-x: auto; font: 600 14px/1.8 ui-monospace, monospace; background: var(--ink); color: #fff; }
+  pre .c { color: #9a9a9a; } pre em { color: var(--y); font-style: normal; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .plans a { position: relative; display: grid; gap: 6px; padding: 24px; text-decoration: none; }
+  .plans a.feat { background: var(--y); }
+  .plans span { font-weight: 900; text-transform: uppercase; } .plans b { font: 900 60px/1 Archivo; font-stretch: 70%; margin-top: 10px; } .plans b small { font-size: 18px; }
+  .plans .btn { margin-top: 16px; }
+  .faq { max-width: 860px; } .faq h2 { margin-bottom: 28px; }
+  .faq details { margin-bottom: 14px; box-shadow: 4px 4px 0 var(--ink); }
+  .faq summary { display: flex; justify-content: space-between; gap: 12px; padding: 16px 20px; font-weight: 800; font-size: 18px; }
+  .faq summary span { font-size: 26px; line-height: 1; transition: transform .15s; } .faq details[open] summary span { transform: rotate(45deg); }
+  .faq p { padding: 0 20px 18px; }
+  .closing { padding: clamp(40px, 7vw, 80px); text-align: center; background: #fff; }
+  .closing p { font-size: 20px; margin-top: 14px; } .closing .ctas { justify-content: center; }
+  .foot { margin-top: 96px; background: var(--ink); color: #fff; padding: 56px 0 120px; }
+  .fgrid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 24px; }
+  .fgrid div { display: grid; gap: 8px; align-content: start; } .fgrid div b { color: var(--y); text-transform: uppercase; } .fgrid a { text-decoration: none; }
+  @media (max-width: 960px) { .uses, .plans, .stats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .cards, .two, .steps { grid-template-columns: 1fr; } .fgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .uses, .plans { grid-template-columns: 1fr; } .stats b { font-size: 42px; } }
+</style>

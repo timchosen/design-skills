@@ -1,0 +1,17 @@
+---
+/** The install and config sample, as lines. Comments get class "c", prompts are wrapped in <em>. */
+import { DEV } from "../../lib/landing";
+---
+
+{
+  DEV.code.map((l) =>
+    l.c ? (
+      <span class="c">{l.c + "\n"}</span>
+    ) : (
+      <span>
+        {l.p && <em>{l.p + " "}</em>}
+        {l.t + "\n"}
+      </span>
+    ),
+  )
+}

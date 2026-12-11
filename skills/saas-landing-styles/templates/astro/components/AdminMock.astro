@@ -1,0 +1,31 @@
+---
+/** A small, illustrative DashCommerce admin screen. Colours come from the parent (--ub --ui --ul --ua --um). */
+import { BARS } from "../../lib/landing";
+interface Props {
+  rows?: number;
+  class?: string;
+}
+const { rows = 3, class: cls = "" } = Astro.props;
+const orders = [
+  ["#1042 · Folded Linen Scarf", "€84.00"],
+  ["#1041 · Coffee Club", "£12.00"],
+  ["#1040 · Studio Pass", "$29.00"],
+  ["#1039 · Linen Apron, Sand", "€46.00"],
+];
+---
+
+<div class={`ui ${cls}`} aria-hidden="true">
+  <div class="ui-side">
+    <span class="ui-logo"><i></i>DashCommerce</span>
+    <span class="on">Overview</span><span>Orders</span><span>Products</span><span>Subscriptions</span><span>Vendors</span><span>Reports</span>
+  </div>
+  <div class="ui-main">
+    <div class="ui-kpis">
+      <div>Revenue<b>£24,659</b></div>
+      <div>Orders<b>1,042</b></div>
+      <div>MRR<b>£8,140</b></div>
+    </div>
+    <div class="ui-bars">{BARS.map((h) => <i style={`height:${h}%`} />)}</div>
+    {rows > 0 && <div class="ui-rows">{orders.slice(0, rows).map(([a, b]) => <div><span>{a}</span><b>{b}</b></div>)}</div>}
+  </div>
+</div>

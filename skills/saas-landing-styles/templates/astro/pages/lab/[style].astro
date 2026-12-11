@@ -1,0 +1,39 @@
+---
+import Lab from "../../layouts/Lab.astro";
+import { LAB_STYLES } from "../../lib/lab-styles";
+import Calm from "../../components/lab/Calm.astro";
+import Dark from "../../components/lab/Dark.astro";
+import Gradient from "../../components/lab/Gradient.astro";
+import Editorial from "../../components/lab/Editorial.astro";
+import Bold from "../../components/lab/Bold.astro";
+import Developer from "../../components/lab/Developer.astro";
+import Glass from "../../components/lab/Glass.astro";
+import Enterprise from "../../components/lab/Enterprise.astro";
+import Story from "../../components/lab/Story.astro";
+import Illustrated from "../../components/lab/Illustrated.astro";
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LAB_STYLES.map((style) => ({ params: { style: style.slug }, props: { style } }));
+}
+
+const { style } = Astro.props;
+const views = {
+  calm: Calm,
+  dark: Dark,
+  gradient: Gradient,
+  editorial: Editorial,
+  bold: Bold,
+  developer: Developer,
+  glass: Glass,
+  enterprise: Enterprise,
+  story: Story,
+  illustrated: Illustrated,
+} as const;
+const View = views[style.slug as keyof typeof views];
+---
+
+<Lab style={style}>
+  <View />
+</Lab>

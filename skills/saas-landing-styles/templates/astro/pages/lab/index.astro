@@ -1,0 +1,55 @@
+---
+import Lab from "../../layouts/Lab.astro";
+import { LAB_STYLES } from "../../lib/lab-styles";
+
+export const prerender = true;
+---
+
+<Lab title="DashCommerce design lab">
+  <main class="lab-index">
+    <header>
+      <p class="tag">Design lab · not indexed</p>
+      <h1>Ten ways the DashCommerce homepage could look.</h1>
+      <p class="lede">
+        Every page here uses the same words and the same sections as the live homepage. Only the design changes: fonts,
+        menu, hero, sections, images and motion. Open one, use it on your phone and laptop, then send feedback from the
+        bar at the bottom of the page.
+      </p>
+      <a class="live" href="/">See the live homepage →</a>
+    </header>
+    <ol>
+      {
+        LAB_STYLES.map((s) => (
+          <li>
+            <a href={`/lab/${s.slug}`}>
+              <span class="n">{s.n}</span>
+              <span class="body">
+                <span class="name">{s.name}</span>
+                <span class="sum">{s.summary}</span>
+                <span class="meta">{s.fonts} · in the spirit of {s.like}</span>
+              </span>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </main>
+</Lab>
+
+<style>
+  .lab-index { font-family: Archivo, system-ui, sans-serif; background: #fff; color: #111; min-height: 100vh; padding: clamp(32px, 6vw, 80px) max(16px, 5vw) 120px; max-width: 1100px; margin: 0 auto; }
+  header { border-bottom: 6px solid #111; padding-bottom: 32px; }
+  .tag { color: #e4002b; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; }
+  h1 { font-stretch: 112%; font-weight: 800; font-size: clamp(34px, 5.4vw, 60px); line-height: 1.03; letter-spacing: -.02em; margin-top: 12px; max-width: 18ch; }
+  .lede { margin-top: 18px; color: #555; max-width: 62ch; font-size: 17px; line-height: 1.55; }
+  .live { display: inline-block; margin-top: 18px; font-weight: 700; }
+  ol a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 16px; align-items: center; padding: 22px 0; border-bottom: 1px solid #e4e4e4; text-decoration: none; }
+  ol a:hover .name { text-decoration: underline; text-decoration-color: #e4002b; text-decoration-thickness: 3px; }
+  .n { font-stretch: 112%; font-weight: 800; font-size: 34px; color: #e4002b; font-variant-numeric: tabular-nums; }
+  .body { display: grid; gap: 4px; }
+  .name { font-stretch: 112%; font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
+  .sum { color: #333; }
+  .meta { color: #777; font-size: 14px; }
+  .go { font-size: 22px; }
+</style>

@@ -1,0 +1,11 @@
+{
+  "name": "design-skills",
+  "owner": { "name": "Timchosen Uzua" },
+  "plugins": [
+    {
+      "name": "design-skills",
+      "source": "./",
+      "description": "Ten SaaS landing-page styles with a design-lab workflow, motion guide and SEO checks."
+    }
+  ]
+}

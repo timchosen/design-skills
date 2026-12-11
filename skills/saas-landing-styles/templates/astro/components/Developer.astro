@@ -1,0 +1,211 @@
+---
+/** 06 Developer split: code first, ⌘K search, a typing terminal, framework tabs and a metrics strip. */
+import AdminMock from "./AdminMock.astro";
+import { CHIPS, CLOSING, DEV, FAQS, FEATURES, FEATURES_INTRO, FOOTER, HERO, MIGRATE, NAV, PRICING, STATS, STEPS, USES } from "../../lib/landing";
+const runtimes = [
+  { id: "cf", label: "Cloudflare", file: "wrangler.jsonc", lines: ['"main": "./dist/_worker.js/index.js",', '"compatibility_flags": ["nodejs_compat"],', '"d1_databases": [{ "binding": "DB" }]'] },
+  { id: "vc", label: "Vercel", file: "astro.config.mjs", lines: ['import vercel from "@astrojs/vercel";', "export default defineConfig({", "  adapter: vercel(),", "});"] },
+  { id: "nd", label: "Node", file: "astro.config.mjs", lines: ['import node from "@astrojs/node";', "export default defineConfig({", '  adapter: node({ mode: "standalone" }),', "});"] },
+];
+const hosts = ["Astro", "EmDash", "Stripe", "Cloudflare", "Vercel", "Node", "Paystack"];
+---
+
+<div class="v">
+  <header class="nav">
+    <a class="logo" href="/lab"><i></i>dashcommerce</a>
+    <a class="search hide-m" href="/docs/getting-started"><span>Search docs…</span><kbd>⌘K</kbd></a>
+    <nav class="links" aria-label="Main">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <a class="star hide-m" href={DEV.secondary.href}>★ GitHub</a>
+    <a class="btn hide-m" href={HERO.primary.href}>{HERO.primary.label}</a>
+    <details class="menu" data-menu><summary>Menu</summary>
+      <div class="sheet">{NAV.map((l) => <a href={l.href}>{l.label}</a>)}<a href={DEV.secondary.href}>GitHub</a><a class="btn" href={HERO.primary.href}>{HERO.primary.label}</a></div></details>
+  </header>
+
+  <main>
+    <section class="hero grid-bg">
+      <div class="wrap split">
+        <div>
+          <p class="ver"><span>v{DEV.version}</span> {HERO.announcement} →</p>
+          <h1><span class="kick">{HERO.kicker}</span><span class="big">{HERO.title}</span></h1>
+          <p class="lede">{HERO.lede}</p>
+          <div class="ctas"><a class="btn" href={HERO.primary.href}>{HERO.primary.label}</a><a class="btn ghost" href={HERO.secondary.href}>{HERO.secondary.label}</a></div>
+          <p class="copy"><code>$ {DEV.install}</code></p>
+        </div>
+        <div class="term" aria-label="Install output">
+          <div class="bar"><i></i><i></i><i></i><span>~/your-shop</span></div>
+          <div class="pre"><code><span class="type"><em>$</em> {DEV.install}</span>
+<span class="l l1"><b>✓</b> Storefront scaffolded</span>
+<span class="l l2"><b>✓</b> Products, cart and checkout added</span>
+<span class="l l3"><b>✓</b> Stripe test keys wired</span>
+<span class="l l4"><b>✓</b> Admin ready at /_emdash/admin</span>
+<span class="l l5"><i>→</i> Local: http://localhost:4321</span></code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">{STATS.map((s) => <div><b>{s.k}</b><span>{s.v}</span></div>)}</section>
+
+    <section class="wrap" id="features">
+      <div class="head" data-rv><p class="eyebrow">// {FEATURES_INTRO.eyebrow}</p><h2>{FEATURES_INTRO.title}</h2><p>{FEATURES_INTRO.text}</p></div>
+      <div class="bento">
+        {FEATURES.map((f, i) => (
+          <article class={`c${i}`} data-rv style={`--rd:${i * 60}ms`}>
+            <p class="eyebrow">{f.eyebrow}</p><h3>{f.title}</h3><p>{f.text}</p>
+            {i === 1 && <div class="mini"><AdminMock rows={0} /></div>}
+          </article>
+        ))}
+      </div>
+      <ul class="tags" data-rv>{CHIPS.map((c) => <li>{c}</li>)}</ul>
+    </section>
+
+    <section class="wrap split two">
+      <div data-rv><p class="eyebrow">// {DEV.eyebrow}</p><h2>{DEV.title}</h2><p class="dim">{DEV.text}</p>
+        <div class="ctas"><a class="btn" href={DEV.primary.href}>{DEV.primary.label}</a><a class="btn ghost" href={DEV.secondary.href}>{DEV.secondary.label} ↗</a></div></div>
+      <div class="rt" data-rv>
+        {runtimes.map((r, i) => <input type="radio" name="rt" id={`rt-${r.id}`} checked={i === 0} />)}
+        <div class="rt-tabs">{runtimes.map((r) => <label for={`rt-${r.id}`}>{r.label}</label>)}</div>
+        {runtimes.map((r) => <div class={`rt-pane p-${r.id}`}><p class="file">{r.file}</p><div class="pre"><code>{r.lines.join("\n")}</code></div></div>)}
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">// Getting started</p><h2>From first install to first sale.</h2></div>
+      <ol class="steps">{STEPS.map((s, i) => <li data-rv style={`--rd:${i * 80}ms`}><code>0{s.n}</code><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+    </section>
+
+    <section class="wrap split two">
+      <div data-rv><p class="eyebrow">// {MIGRATE.eyebrow}</p><h2>{MIGRATE.title}</h2><p class="dim">{MIGRATE.text}</p>
+        <div class="ctas"><a class="btn" href={MIGRATE.primary.href}>{MIGRATE.primary.label}</a><a class="btn ghost" href={MIGRATE.secondary.href}>{MIGRATE.secondary.label}</a></div><p class="note">{MIGRATE.note}</p></div>
+      <div class="pre diff" data-rv><code>{MIGRATE.moves.map((m) => <span><b>+</b> {m}</span>)}<span class="minus"><b>-</b> Paid extensions you no longer need</span></code></div>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">// For every kind of store</p><h2>What do you sell?</h2></div>
+      <ul class="uses">{USES.map((u) => <li data-rv><a href={u.href}><code>{u.tag.toLowerCase().replace(/ /g, "-")}</code><b>{u.t}</b><span>{u.d}</span></a></li>)}</ul>
+      <ul class="hosts" data-rv aria-label="Works with">{hosts.map((h) => <li>{h}</li>)}</ul>
+    </section>
+
+    <section class="wrap">
+      <div class="head" data-rv><p class="eyebrow">// {PRICING.eyebrow}</p><h2>{PRICING.title}</h2><p>{PRICING.text}</p></div>
+      <div class="plans" data-rv>
+        <a href={PRICING.self.href}><span>{PRICING.self.name}</span><b>{PRICING.self.price}</b><small>{PRICING.self.note}</small><em>{PRICING.self.cta} →</em></a>
+        {PRICING.plans.map((p) => <a class={p.featured ? "feat" : ""} href={p.href}><span>{p.name}</span><b>{p.price}<small>/mo</small></b><small>{p.note}</small><ul>{p.limits.map((l) => <li>{l.label}: {l.value}</li>)}</ul><em>{p.cta} →</em></a>)}
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <h2 data-rv>FAQ</h2>
+      <div>{FAQS.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </section>
+
+    <section class="closing grid-bg" data-rv>
+      <h2>{CLOSING.title}</h2><p>{CLOSING.text}</p>
+      <p class="copy"><code>$ {DEV.install}</code></p>
+      <div class="ctas"><a class="btn" href={CLOSING.primary.href}>{CLOSING.primary.label}</a><a class="btn ghost" href={CLOSING.secondary.href}>{CLOSING.secondary.label}</a></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <a class="logo" href="/lab"><i></i>dashcommerce</a>
+    {FOOTER.map((c) => <div><b>{c.h}</b>{c.links.map(([l, h]) => <a href={h}>{l}</a>)}</div>)}
+  </footer>
+</div>
+
+<style>
+  .v { --ink: #0b0b0b; --dim: #5f5f5f; --line: #eaeaea; --soft: #fafafa; --green: #11a36a; background: #fff; color: var(--ink); font: 400 15.5px/1.6 Geist, system-ui, sans-serif; }
+  code, pre, kbd, .eyebrow, .ver { font-family: "Geist Mono", ui-monospace, monospace; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 max(16px, 4vw); }
+  .dim { color: var(--dim); }
+  .nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 10px max(16px, 3vw); background: rgba(255,255,255,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); font-size: 14px; }
+  .logo { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: -.02em; }
+  .logo i { width: 18px; height: 18px; background: var(--ink); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .search { display: flex; gap: 40px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px 5px 12px; color: #8f8f8f; text-decoration: none; }
+  kbd { border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 12px; background: var(--soft); }
+  .links { display: flex; gap: 18px; margin-left: auto; color: var(--dim); } .links a { text-decoration: none; } .links a:hover { color: var(--ink); }
+  .star { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 500; font-size: 14px; border: 1px solid var(--ink); transition: background .15s; }
+  .btn:hover { background: #2b2b2b; } .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); } .btn.ghost:hover { background: var(--soft); }
+  .menu { display: none; margin-left: auto; position: relative; }
+  .menu summary { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .sheet { position: fixed; left: 0; right: 0; top: 53px; bottom: 0; background: #fff; padding: 16px max(16px, 4vw); display: grid; align-content: start; font-size: 18px; }
+  .sheet a { padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; } .sheet .btn { margin-top: 16px; padding: 12px; font-size: 16px; }
+  @media (max-width: 900px) { .links, .hide-m { display: none; } .menu { display: block; } }
+
+  .grid-bg { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; }
+  .hero { padding: clamp(48px, 8vw, 100px) 0; border-bottom: 1px solid var(--line); -webkit-mask-image: none; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .ver { display: inline-flex; gap: 8px; align-items: center; font-size: 12.5px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px 3px 3px; color: var(--dim); }
+  .ver span { background: var(--ink); color: #fff; border-radius: 999px; padding: 1px 8px; }
+  h1 { display: grid; gap: 14px; margin-top: 22px; }
+  .kick { font-size: 15px; font-weight: 500; color: var(--dim); }
+  .big { font-weight: 600; font-size: clamp(2.5rem, 5.8vw, 4.4rem); line-height: 1.02; letter-spacing: -.05em; }
+  .lede { color: var(--dim); margin-top: 20px; font-size: 17px; max-width: 540px; background: rgba(255,255,255,.8); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .copy code { display: inline-block; margin-top: 16px; font-size: 13.5px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .term { background: #0b0b0b; color: #d4d4d4; border-radius: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.4); overflow: hidden; }
+  .bar { display: flex; gap: 6px; align-items: center; padding: 12px 14px; border-bottom: 1px solid #222; } .bar i { width: 10px; height: 10px; border-radius: 50%; background: #333; } .bar span { margin-left: auto; margin-right: auto; font: 12px "Geist Mono"; color: #777; }
+  .term .pre { margin: 0; padding: 20px; font-size: 14px; line-height: 1.9; overflow-x: auto; }
+  .term em { color: #3ecf8e; font-style: normal; } .term b { color: #3ecf8e; font-weight: 400; } .term i { color: #ffb020; font-style: normal; }
+  .term .pre { white-space: normal; }
+  .term code > span { display: block; }
+  .type { display: block; width: 34ch; overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid #3ecf8e; animation: type 1.6s steps(34) .3s both, caret .8s step-end 6; }
+  @keyframes type { from { width: 0; } to { width: 34ch; } }
+  @keyframes caret { 50% { border-color: transparent; } }
+  .l { opacity: 0; animation: show .01s forwards; } .l1 { animation-delay: 2.1s; } .l2 { animation-delay: 2.5s; } .l3 { animation-delay: 2.9s; } .l4 { animation-delay: 3.3s; } .l5 { animation-delay: 3.8s; }
+  @keyframes show { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .l { opacity: 1; } .type { border: 0; } }
+
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .strip div { padding: 22px max(16px, 3vw); border-left: 1px solid var(--line); display: grid; }
+  .strip div:first-child { border-left: 0; } .strip b { font-size: 26px; font-weight: 600; letter-spacing: -.03em; } .strip span { color: var(--dim); font-size: 13.5px; }
+  @media (max-width: 760px) { .strip { grid-template-columns: 1fr 1fr; } .strip div:nth-child(3) { border-left: 0; } .strip div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+  section.wrap, .closing { margin-top: clamp(80px, 10vw, 128px); }
+  .eyebrow { font-size: 13px; color: var(--green); }
+  h2 { font-weight: 600; font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.08; letter-spacing: -.045em; margin-top: 10px; }
+  .head { max-width: 640px; margin-bottom: 36px; } .head p:not(.eyebrow) { color: var(--dim); margin-top: 12px; }
+  .two .dim { margin-top: 12px; }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .bento article { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--soft); transition: border-color .2s; }
+  .bento article:hover { border-color: #cfcfcf; }
+  .bento .c1 { grid-column: span 2; grid-row: span 3; display: grid; align-content: start; } .bento .c3 { grid-column: span 1; }
+  .bento h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin: 12px 0 6px; } .bento p:not(.eyebrow) { color: var(--dim); font-size: 15px; }
+  .mini { margin-top: 20px; border: 1px solid var(--line); border-radius: 10px; --ua: #11a36a; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; } .tags li { font: 12.5px "Geist Mono"; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; color: var(--dim); }
+  .rt { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .rt input { position: absolute; opacity: 0; pointer-events: none; }
+  .rt-tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--soft); }
+  .rt-tabs label { padding: 10px 16px; cursor: pointer; font-size: 14px; color: var(--dim); border-right: 1px solid var(--line); }
+  #rt-cf:checked ~ .rt-tabs label[for=rt-cf], #rt-vc:checked ~ .rt-tabs label[for=rt-vc], #rt-nd:checked ~ .rt-tabs label[for=rt-nd] { background: #fff; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+  #rt-cf:focus-visible ~ .rt-tabs label[for=rt-cf], #rt-vc:focus-visible ~ .rt-tabs label[for=rt-vc], #rt-nd:focus-visible ~ .rt-tabs label[for=rt-nd] { outline: 2px solid var(--ink); outline-offset: -4px; }
+  .rt-pane { display: none; } #rt-cf:checked ~ .p-cf, #rt-vc:checked ~ .p-vc, #rt-nd:checked ~ .p-nd { display: block; }
+  .file { font: 12px "Geist Mono"; color: var(--dim); padding: 12px 18px 0; }
+  .rt .pre, .diff { margin: 0; padding: 14px 18px 20px; font-size: 13.5px; line-height: 1.8; overflow-x: auto; }
+  .diff { border: 1px solid var(--line); border-radius: 12px; background: var(--soft); padding: 20px; }
+  .pre { white-space: pre; font-family: "Geist Mono", ui-monospace, monospace; }
+  .diff span { display: block; white-space: normal; background: #e9f9f0; margin: 0 -20px; padding: 0 20px; } .diff b { color: var(--green); }
+  .diff .minus { background: #fdecec; text-decoration: line-through; color: #8a2b2b; } .diff .minus b { color: #c33; }
+  .note { color: var(--dim); font-size: 13.5px; margin-top: 12px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .steps li { padding: 24px; border-left: 1px solid var(--line); } .steps li:first-child { border-left: 0; }
+  .steps code { font-size: 13px; color: var(--green); } .steps h3 { font-size: 17px; font-weight: 600; margin: 14px 0 6px; } .steps p { color: var(--dim); font-size: 15px; }
+  .uses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .uses a { display: grid; gap: 4px; padding: 20px; height: 100%; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color .2s; }
+  .uses a:hover { border-color: var(--ink); } .uses code { font-size: 12px; color: var(--green); } .uses b { margin-top: 18px; font-weight: 600; } .uses span { color: var(--dim); font-size: 14.5px; }
+  .hosts { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-top: 40px; color: #9a9a9a; font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .plans a { display: grid; gap: 4px; align-content: start; padding: 24px; border-left: 1px solid var(--line); text-decoration: none; }
+  .plans a:first-child { border-left: 0; } .plans a.feat { background: var(--soft); box-shadow: inset 0 2px 0 var(--ink); }
+  .plans span { font-weight: 600; } .plans b { font-size: 34px; font-weight: 600; letter-spacing: -.04em; margin-top: 10px; } .plans b small { font-size: 14px; color: var(--dim); } .plans small { color: var(--dim); }
+  .plans ul { margin-top: 12px; display: grid; gap: 4px; font-size: 13.5px; color: var(--dim); } .plans ul li::before { content: "✓ "; color: var(--green); }
+  .plans em { font-style: normal; font-size: 14px; margin-top: 16px; font-weight: 500; }
+  .faq { max-width: 820px; } .faq h2 { margin-bottom: 20px; }
+  .faq details { border-bottom: 1px solid var(--line); } .faq summary { padding: 16px 0; font-weight: 500; } .faq summary::before { content: "› "; color: var(--green); font-family: "Geist Mono"; display: inline-block; transition: transform .15s; } .faq details[open] summary::before { transform: rotate(90deg); }
+  .faq p { color: var(--dim); padding: 0 0 16px 18px; }
+  .closing { text-align: center; padding: 96px max(16px, 4vw); border-block: 1px solid var(--line); }
+  .closing p:not(.copy) { color: var(--dim); margin-top: 10px; } .closing .ctas { justify-content: center; }
+  .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 24px; padding-top: 48px; padding-bottom: 120px; font-size: 14px; }
+  .foot div { display: grid; gap: 8px; align-content: start; } .foot div a { color: var(--dim); text-decoration: none; }
+  @media (max-width: 900px) { .split, .steps { grid-template-columns: 1fr; } .steps li { border-left: 0; border-top: 1px solid var(--line); } .steps li:first-child { border-top: 0; } .bento { grid-template-columns: 1fr 1fr; } .bento .c1 { grid-row: auto; } .uses, .plans { grid-template-columns: 1fr 1fr; } .plans a:nth-child(3) { border-left: 0; } .plans a:nth-child(n+3) { border-top: 1px solid var(--line); } .foot { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .bento, .uses, .plans { grid-template-columns: 1fr; } .bento .c1 { grid-column: auto; } .plans a { border-left: 0 !important; border-top: 1px solid var(--line); } .plans a:first-child { border-top: 0; } }
+</style>
