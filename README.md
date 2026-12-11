@@ -33,6 +33,8 @@ It also covers the method around them: research, a single content file, a `noind
 
 ![The ten SaaS styles](docs/screenshots/saas.jpg)
 
+_The working pages in [`skills/saas-landing-styles/templates/html/`](skills/saas-landing-styles/templates/html), as they open in a browser._
+
 ### Install
 
 As a plugin:
@@ -67,11 +69,15 @@ Pure product, Spec sheet, Dark cinematic, Bold DTC, Exploded view, Home editoria
 
 ![The six hardware styles](docs/screenshots/hardware.jpg)
 
+_The working pages in [`skills/hardware-styles/templates/html/`](skills/hardware-styles/templates/html), as they open in a browser._
+
 ## portfolio-styles
 
 Swiss case study, Bento studio, Editorial magazine, Dark 3D showcase, Playful scrapbook, Minimal index. Sample: Mara Lindqvist, a made-up product designer.
 
 ![The six portfolio styles](docs/screenshots/portfolio.jpg)
+
+_The working pages in [`skills/portfolio-styles/templates/html/`](skills/portfolio-styles/templates/html), as they open in a browser._
 
 ## medical-styles
 
@@ -79,11 +85,15 @@ Clinical trust, Warm community care, Accessible public service, Telehealth app, 
 
 ![The six medical styles](docs/screenshots/medical.jpg)
 
+_The working pages in [`skills/medical-styles/templates/html/`](skills/medical-styles/templates/html), as they open in a browser._
+
 ## ai-startup-styles
 
 The SaaS styles with AI-native graphics and motion: Dark precision, Gradient wave, Developer split, Soft glass, Calm commerce and Enterprise trust, each showing the AI at work (streamed answers, agent run traces, terminal runs, match links, system diagrams). Sample: Tessel, made-up AI agents for finance teams.
 
 ![The six AI startup styles](docs/screenshots/ai.jpg)
+
+_The working pages in [`skills/ai-startup-styles/templates/html/`](skills/ai-startup-styles/templates/html), as they open in a browser._
 
 Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, a full working homepage per style in `templates/html/` (plain HTML, no build step), and the style board in `references/style-board.html`.
 
