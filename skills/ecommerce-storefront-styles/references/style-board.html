@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storefront style board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a designer's board shown to the shop owner to pick one look
+   IDEA style tiles: the same frozen storefront content dressed three ways, side by side
+   PICTURE each direction's mini storefront (header, hero, grid, product page, cart drawer)
+   COLOUR board itself neutral white/ink; each tile carries its own committed palette
+   TYPE board in Inter; tiles use Nunito Sans / Archivo / Inter Tight
+   LAYOUT laptop: shop mock 2/3 + product/cart 1/3 per band; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#141416,#ededf0);--mute:light-dark(#55555f,#a1a1aa);--line:light-dark(#e6e6ea,#2a2a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.top h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+header.top p{max-width:68ch;color:var(--mute);margin:0 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.dir{border-top:1px solid var(--line)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:18px}
+.dhead h2{font-size:28px;letter-spacing:-.02em;margin:0;line-height:1.1}
+.dhead h2 span{color:var(--mute);font-weight:500}
+.dhead p{margin:0;color:var(--mute);max-width:62ch}
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:10px 28px;margin:18px 0 0;font-size:15px}
+.notes div{border-top:1px solid var(--line);padding-top:8px}
+.notes dt{font-weight:600}
+.notes dd{margin:2px 0 0;color:var(--mute)}
+.pick{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+/* ── shared mock skeleton ── */
+.shop,.side{overflow:hidden;font-size:13px;line-height:1.45}
+.ann{padding:6px 14px;font-size:11.5px;display:flex;gap:18px;white-space:nowrap;overflow:hidden}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 16px}
+.nav .logo{font-weight:700;font-size:16px;margin-right:6px}
+.nav .links{display:flex;gap:14px;flex:1}
+.nav .cartb{display:flex;align-items:center;gap:6px;padding:6px 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center;padding:20px 16px}
+.hero h3{margin:0 0 8px}
+.hero p{margin:0 0 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b1,.b2{display:inline-block;padding:8px 14px;font-weight:600;font-size:12.5px}
+.heroart{aspect-ratio:4/3;display:grid;place-items:center}
+.heroart svg{width:70%;height:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.chips span{padding:4px 10px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:6px 16px 16px}
+.card .ph{aspect-ratio:1;display:grid;place-items:center;position:relative}
+.card .ph svg{width:62%;height:auto}
+.card .tag{position:absolute;top:6px;left:6px;font-size:10.5px;padding:2px 6px}
+.card .t{margin-top:7px;font-weight:600;font-size:12.5px}
+.card .k{font-size:11.5px}
+.card .p{font-size:12.5px;white-space:nowrap}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 16px 14px;font-size:11.5px}
+.trust b{display:block;font-size:12px}
+.side{display:grid;gap:12px;align-content:start}
+.pdp,.drawer{padding:14px}
+.pdp .ph{aspect-ratio:5/4;display:grid;place-items:center;margin-bottom:10px}
+.pdp .ph svg{width:46%;height:auto}
+.pdp h4{margin:0 0 2px}
+.opts{display:flex;gap:6px;margin:8px 0}
+.opts span{padding:4px 9px;font-size:12px}
+.atc{display:block;text-align:center;padding:9px;font-weight:600;margin-top:6px}
+.ship{margin-top:8px;font-size:11.5px}
+.drawer .row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0}
+.drawer .th{width:40px;height:40px;display:grid;place-items:center}
+.drawer .th svg{width:70%}
+.drawer .tot{display:flex;justify-content:space-between;padding-top:8px;font-weight:600}
+.bar{height:5px;margin:8px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}.nav .links{display:none}.nav .menu{display:inline-block!important}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.ann span+span{display:none}}
+.menu{display:none;padding:4px 10px;font-size:12px}
+
+/* ── A: Calm shelf ── */
+.A{--c-bg:#fff;--c-panel:#f3f2ed;--c-ink:#121218;--c-mute:#55555f;--c-brand:#ffb020;--c-acc:#9a5b00;font-family:Inter,sans-serif;color:var(--c-ink)}
+.A .shop,.A .pdp,.A .drawer{background:var(--c-bg);border:1px solid #e4e2da;border-radius:16px}
+.A .ann{background:#121218;color:#f3f2ed}
+.A .nav .logo{font-family:"Nunito Sans";font-weight:400;letter-spacing:-.03em;font-size:18px}
+.A .nav .links a{color:var(--c-mute)}
+.A .cartb,.A .b1,.A .atc{background:#121218;color:#fff;border-radius:999px}
+.A .b2{background:var(--c-panel);border-radius:999px}
+.A .hero h3{font:300 30px/1.05 "Nunito Sans";letter-spacing:-.045em}
+.A .hero h3 em{font-style:normal;box-shadow:inset 0 -7px 0 var(--c-brand)}
+.A .hero p,.A .card .k,.A .ship,.A .trust{color:var(--c-mute)}
+.A .heroart,.A .card .ph,.A .pdp .ph,.A .drawer .th{background:var(--c-panel);border-radius:12px;color:#121218}
+.A .chips span{background:var(--c-panel);border-radius:999px}
+.A .chips span:first-child{background:#121218;color:#fff}
+.A .tag{background:#fff;border-radius:999px;color:var(--c-acc);font-weight:600}
+.A .trust{border-top:1px solid #ecebe5}
+.A .opts span{border:1px solid #d9d7cf;border-radius:999px}
+.A .opts span.on{border-color:#121218;box-shadow:inset 0 0 0 1px #121218}
+.A .pdp h4{font:400 22px/1.1 "Nunito Sans";letter-spacing:-.03em}
+.A .bar{background:var(--c-panel);border-radius:9px}.A .bar i{background:var(--c-brand)}
+.A .drawer .row+.row{border-top:1px solid #ecebe5}
+.A .drawer .tot{border-top:1px solid #ecebe5}
+.A .side{display:grid}
+
+/* ── B: Bold blocks ── */
+.B{--y:#ffe14d;--pk:#ff5c8a;--k:#111;--bl:#a5d8ff;--pt:#ffb3c7;--g:#3dd68c;font-family:Archivo,sans-serif;font-weight:500;color:var(--k)}
+.B .shop,.B .pdp,.B .drawer{background:#fff;border:3px solid var(--k);box-shadow:6px 6px 0 var(--k)}
+.B .ann{background:var(--k);color:var(--y);font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.B .nav{border-bottom:3px solid var(--k)}
+.B .nav .logo,.B .hero h3,.B .pdp h4,.B .b1,.B .b2,.B .atc,.B .cartb,.B .nav .links a,.B .tag,.B .chips span{text-transform:uppercase;font-stretch:72%;font-weight:900}
+.B .nav .logo{font-size:20px}
+.B .cartb{background:var(--pk);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+.B .hero{background:var(--y);border-bottom:3px solid var(--k)}
+.B .hero h3{font-size:36px;line-height:.92}
+.B .b1,.B .atc{background:var(--k);color:#fff;border:3px solid var(--k)}
+.B .b2{background:#fff;border:3px solid var(--k);box-shadow:3px 3px 0 var(--k)}
+.B .heroart{background:var(--bl);border:3px solid var(--k);box-shadow:5px 5px 0 var(--k);transform:rotate(2deg);position:relative}
+.B .heroart::after{content:"NEW";position:absolute;top:-12px;right:-10px;width:46px;height:46px;border-radius:50%;background:var(--pk);border:3px solid var(--k);display:grid;place-items:center;font-weight:900;font-size:12px;transform:rotate(12deg)}
+.B .chips{padding-top:12px}
+.B .chips span{border:2px solid var(--k);background:#fff}
+.B .chips span:first-child{background:var(--k);color:var(--y)}
+.B .card .ph{border:3px solid var(--k);box-shadow:4px 4px 0 var(--k)}
+.B .card:nth-child(4n+1) .ph{background:var(--pt)}.B .card:nth-child(4n+2) .ph{background:var(--bl)}.B .card:nth-child(4n+3) .ph{background:var(--y)}.B .card:nth-child(4n) .ph{background:#c9f2dc}
+.B .tag{background:var(--k);color:#fff}
+.B .p{display:inline-block;background:var(--y);border:2px solid var(--k);padding:0 5px;font-weight:800;margin-top:3px}
+.B .trust{background:var(--k);color:#fff;border-top:3px solid var(--k)}
+.B .trust b{color:var(--y);text-transform:uppercase}
+.B .pdp .ph{background:var(--pt);border:3px solid var(--k)}
+.B .pdp h4{font-size:28px;line-height:.95}
+.B .opts span{border:2px solid var(--k)}
+.B .opts span.on{background:var(--k);color:#fff}
+.B .atc{box-shadow:4px 4px 0 var(--pk)}
+.B .drawer .th{border:2px solid var(--k);background:var(--y)}
+.B .bar{border:2px solid var(--k);height:10px}.B .bar i{background:var(--g)}
+.B .drawer .tot{border-top:3px solid var(--k)}
+.B .menu{border:2px solid var(--k);font-weight:900}
+
+/* ── C: Dark precision ── */
+.C{--d-bg:#0a0a0b;--d-card:#111113;--d-line:#232327;--d-ink:#ededf0;--d-mute:#a1a1aa;--d-acc:#c6f36d;font-family:Inter,sans-serif;color:var(--d-ink)}
+.C .shop,.C .pdp,.C .drawer{background:var(--d-bg);border:1px solid var(--d-line);border-radius:14px}
+.C .ann{border-bottom:1px solid var(--d-line);color:var(--d-mute);font-family:"JetBrains Mono";font-size:11px}
+.C .nav{border-bottom:1px solid var(--d-line)}
+.C .nav .logo{font-family:"Inter Tight";font-weight:600;letter-spacing:-.03em}
+.C .nav .links a,.C .hero p,.C .card .k,.C .ship,.C .trust{color:var(--d-mute)}
+.C .cartb{border:1px solid var(--d-line);border-radius:8px}
+.C .cartb i{font-style:normal;background:var(--d-acc);color:#0a0a0b;border-radius:99px;padding:0 6px;font-weight:700;font-size:11px}
+.C .hero h3{font:600 32px/1.02 "Inter Tight";letter-spacing:-.045em;background:linear-gradient(180deg,#fff,#8b8b93);-webkit-background-clip:text;background-clip:text;color:transparent}
+.C .b1,.C .atc{background:var(--d-ink);color:#0a0a0b;border-radius:8px}
+.C .b2{border:1px solid var(--d-line);border-radius:8px}
+.C .heroart,.C .card .ph,.C .pdp .ph,.C .drawer .th{background:radial-gradient(120% 90% at 50% 20%,#232329,#0e0e10 70%);border:1px solid var(--d-line);border-radius:10px;color:#d8d8de}
+.C .chips span{border:1px solid var(--d-line);border-radius:6px;font-family:"JetBrains Mono";font-size:11px;color:var(--d-mute)}
+.C .chips span:first-child{color:var(--d-acc);border-color:#3c4a22}
+.C .tag{font-family:"JetBrains Mono";color:var(--d-mute);background:#0a0a0b;border:1px solid var(--d-line);border-radius:5px}
+.C .card .p{font-family:"JetBrains Mono"}
+.C .trust{border-top:1px solid var(--d-line)}
+.C .trust b{color:var(--d-ink)}
+.C .pdp h4{font:600 22px/1.1 "Inter Tight";letter-spacing:-.03em}
+.C .opts span{border:1px solid var(--d-line);border-radius:6px;font-family:"JetBrains Mono"}
+.C .opts span.on{border-color:var(--d-acc);color:var(--d-acc)}
+.C .bar{background:#1c1c20;border-radius:9px}.C .bar i{background:var(--d-acc)}
+.C .drawer .row+.row,.C .drawer .tot{border-top:1px solid var(--d-line)}
+.C .menu{border:1px solid var(--d-line);border-radius:6px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mug" viewBox="0 0 100 100"><path d="M22 30h44v40a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z" fill="currentColor"/><path d="M66 40h6a10 10 0 0 1 0 20h-6" fill="none" stroke="currentColor" stroke-width="7"/><ellipse cx="44" cy="30" rx="22" ry="5" fill="currentColor" opacity=".55"/><path d="M28 36v30" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="tee" viewBox="0 0 100 100"><path d="M36 18l-22 12 8 16 8-4v42h40V42l8 4 8-16-22-12c-2 6-8 10-14 10s-12-4-14-10z" fill="currentColor"/><circle cx="50" cy="52" r="7" fill="#fff" fill-opacity=".45"/></symbol>
+  <symbol id="box" viewBox="0 0 100 100"><path d="M18 36l32-14 32 14v34L50 84 18 70z" fill="currentColor"/><path d="M18 36l32 14 32-14M50 50v34" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3"/><path d="M34 29l32 14" stroke="#fff" stroke-opacity=".55" stroke-width="5"/></symbol>
+  <symbol id="docs" viewBox="0 0 100 100"><rect x="30" y="16" width="46" height="60" rx="5" fill="currentColor" opacity=".45"/><rect x="22" y="24" width="46" height="60" rx="5" fill="currentColor"/><path d="M31 40h28M31 50h28M31 60h18" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="bundle" viewBox="0 0 100 100"><g transform="translate(-6 8) scale(.7)"><use href="#tee"/></g><g transform="translate(40 30) scale(.62)"><use href="#mug"/></g></symbol>
+  <symbol id="ext" viewBox="0 0 100 100"><path d="M24 30h32l20 20-20 20H24z" fill="currentColor"/><circle cx="36" cy="50" r="5" fill="#fff" fill-opacity=".55"/><path d="M60 22h18v18M78 22L58 42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="band top"><div class="wrap">
+  <h1>Three looks for The Edit storefront</h1>
+  <p>The same shop, word for word, dressed three ways. Each tile shows the header, home hero, collection chips, product grid, trust strip, a product page and the cart drawer. Commerce behaviour, URLs and SEO stay as they are; only the design changes.</p>
+  <div class="facts"><span><b>Products:</b> the six demo items and their real prices</span><span><b>Trust copy:</b> from the store's own announcement bar</span><span><b>Product art:</b> drawn placeholders, as the demo has no product photos</span></div>
+</div></header>
+
+<section class="band dir"><div class="wrap">
+  <div class="dhead"><h2>A · Calm shelf <span>from 01 Calm commerce</span></h2><p>Light and quiet. Products sit on warm grey shelves, one black pill button, amber used only for underlines and tags. Reads like a well-run independent DTC shop.</p></div>
+  <div class="stage A" data-mock></div>
+  <dl class="notes">
+    <div><dt>Type</dt><dd>Nunito Sans 300 for display, Inter for UI and prices</dd></div>
+    <div><dt>Colour</dt><dd>White, warm grey #F3F2ED, ink #121218, amber #FFB020</dd></div>
+    <div><dt>Product cards</dt><dd>Square grey tile, name, type, price; second image on hover</dd></div>
+    <div><dt>Photography</dt><dd>Cut-out or flat-lay on warm grey; no shadows</dd></div>
+    <div><dt>Mobile</dt><dd>Two-up grid, "Menu" pill opening a card (works without JS)</dd></div>
+    <div><dt>Best for</dt><dd>Broad audience; least art direction to maintain</dd></div>
+  </dl>
+</div></section>
+
+<section class="band dir"><div class="wrap">
+  <div class="dhead"><h2>B · Bold blocks <span>from 05 Bold blocks</span></h2><p>Loud and playful. Condensed uppercase, thick outlines, solid offset shadows and sticker prices. Products on flat colour tiles; buttons press in.</p></div>
+  <div class="stage B" data-mock></div>
+  <dl class="notes">
+    <div><dt>Type</dt><dd>Archivo 900 condensed for display, Archivo 500 for body</dd></div>
+    <div><dt>Colour</dt><dd>Ink, yellow #FFE14D, pink #FF5C8A, blue and green tints</dd></div>
+    <div><dt>Product cards</dt><dd>Outlined colour tile, price as a yellow sticker</dd></div>
+    <div><dt>Photography</dt><dd>Cut-outs on flat colour; framed, never blurred shadows</dd></div>
+    <div><dt>Mobile</dt><dd>Outlined "MENU" box; trust strip turns into a 2×2 block</dd></div>
+    <div><dt>Best for</dt><dd>Creator merch, gifts, younger buyers</dd></div>
+  </dl>
+</div></section>
+
+<section class="band dir"><div class="wrap">
+  <div class="dhead"><h2>C · Dark precision <span>from 02 Dark precision</span></h2><p>Night mode with hairlines. Products lit on a dark stage, SKUs and prices in mono, one lime accent. Closest to the current dark theme, but sharper and less gold.</p></div>
+  <div class="stage C" data-mock></div>
+  <dl class="notes">
+    <div><dt>Type</dt><dd>Inter Tight 600 for display, Inter body, JetBrains Mono for SKUs and prices</dd></div>
+    <div><dt>Colour</dt><dd>#0A0A0B, card #111113, hairline #232327, lime #C6F36D</dd></div>
+    <div><dt>Product cards</dt><dd>Spot-lit tile, hairline border, mono price</dd></div>
+    <div><dt>Photography</dt><dd>Studio shots on black with one soft top light</dd></div>
+    <div><dt>Mobile</dt><dd>Burger that morphs to ×, full-width sheet (works without JS)</dd></div>
+    <div><dt>Best for</dt><dd>Tech goods, digital downloads, premium gear</dd></div>
+  </dl>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><p class="pick">To choose, reply with A, B or C. Mixing parts works too, for example "grid from A, buttons from B".</p></div></section>
+
+<script>
+{
+const products=[
+  {n:"Enamel Mug",k:"Physical",p:"$15.99",i:"mug",tag:"Featured"},
+  {n:"Logo Tee",k:"Size + colour",p:"$29.99",i:"tee"},
+  {n:"Monthly Box",k:"Subscription",p:"$29.00 / mo",i:"box",tag:"7-day trial"},
+  {n:"Design Templates",k:"Digital",p:"$9.00",i:"docs"}
+];
+const use=id=>`<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#${id}"/></svg>`;
+const html=`
+<div class="shop">
+  <div class="ann"><span>Free shipping on orders over $75</span><span>30-day returns</span><span>Secure checkout powered by Stripe</span></div>
+  <div class="nav"><span class="logo">The Edit</span><span class="links"><a>Shop</a><a>New</a><a>Journal</a><a>About</a></span><span class="menu">Menu</span><span class="cartb">Cart <i>2</i></span></div>
+  <div class="hero"><div><h3>Everyday objects, <em>made well</em></h3><p>Mugs, tees, monthly boxes and digital downloads in one shop.</p><div class="btns"><span class="b1">Shop all</span><span class="b2">Monthly Box</span></div></div><div class="heroart">${use("mug")}</div></div>
+  <div class="chips"><span>All</span><span>Physical goods</span><span>Digital</span><span>Subscriptions</span><span>Bundles</span></div>
+  <div class="grid">${products.map(p=>`<div class="card"><div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}${use(p.i)}</div><div class="t">${p.n}</div><div class="k">${p.k}</div><div class="p">${p.p}</div></div>`).join("")}</div>
+  <div class="trust"><div><b>Free shipping</b>Orders over $75</div><div><b>Stripe checkout</b>Secure payment</div><div><b>30-day returns</b>Physical goods</div><div><b>Instant downloads</b>Digital goods</div></div>
+</div>
+<div class="side">
+  <div class="pdp"><div class="ph">${use("tee")}</div><h4>Logo Tee</h4><div class="p">$29.99</div><div class="opts"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div><span class="atc">Add to cart</span><div class="ship">Ships from stock · Free over $75</div></div>
+  <div class="drawer"><b>Your cart (2)</b><div class="bar"><i></i></div><div class="ship" style="margin:0 0 4px">$29.02 away from free shipping</div>
+    <div class="row"><span class="th">${use("tee")}</span><span>Logo Tee<br><small>M</small></span><span>$29.99</span></div>
+    <div class="row"><span class="th">${use("mug")}</span><span>Enamel Mug<br><small>Qty 1</small></span><span>$15.99</span></div>
+    <div class="tot"><span>Subtotal</span><span>$45.98</span></div><span class="atc">Checkout</span></div>
+</div>`;
+document.querySelectorAll("[data-mock]").forEach(el=>el.innerHTML=html);
+}
+</script>

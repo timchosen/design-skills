@@ -1,10 +1,11 @@
 # design-skills
 
-Design skills for redesigning websites: ten SaaS landing-page styles, plus six styles each for hardware, portfolio, medical and AI startup sites. Every style is written down as decisions (fonts, colours, menu, hero, sections, images, motion) with a live sample. The skills work with any stack: plain HTML/CSS, React/Next.js, Vue/Nuxt, Svelte, Astro, WordPress, Webflow or Framer.
+Design skills for redesigning websites: ten SaaS landing-page styles, three e-commerce storefront styles, and six styles each for hardware, portfolio, medical and AI startup sites. Every style is written down as decisions (fonts, colours, menu, hero, sections, images, motion) with a live sample. The skills work with any stack: plain HTML/CSS, React/Next.js, Vue/Nuxt, Svelte, Astro, WordPress, Webflow or Framer.
 
 | Skill | Styles | For |
 |---|---|---|
 | [saas-landing-styles](skills/saas-landing-styles) | 10 | Software and SaaS marketing sites (working pages in plain HTML and Astro) |
+| [ecommerce-storefront-styles](skills/ecommerce-storefront-styles) | 3 | Online shops: product grid, collection, product page, cart drawer |
 | [hardware-styles](skills/hardware-styles) | 6 | Physical products, devices, DTC hardware |
 | [portfolio-styles](skills/portfolio-styles) | 6 | Designers, developers, studios |
 | [medical-styles](skills/medical-styles) | 6 | Clinics, practices, telehealth, specialist services |
@@ -63,6 +64,32 @@ skills/saas-landing-styles/
   scripts/shoot.cjs         screenshots of any URL at 1440px and 390px, overflow and console checks
 ```
 
+## ecommerce-storefront-styles
+
+Three storefront styles adapted from the SaaS set for online shops, covering the product grid and cards, collection filters, product page, cart drawer, checkout entry, trust strip, header/footer and a mobile menu that works without JavaScript.
+
+| # | Style | Fonts | Adapted from |
+|---|---|---|---|
+| 01 | Calm shelf | Nunito Sans + Inter | 01 Calm commerce |
+| 02 | Bold blocks | Archivo (condensed) | 05 Bold blocks |
+| 03 | Dark precision | Inter Tight + Inter + JetBrains Mono | 02 Dark precision |
+
+They ship as switchable templates (`<html data-template>` plus one CSS file each) on top of the store's existing theme, so cart, checkout and product logic stay untouched. Includes drawn placeholder product art, screenshot / cart-drawer / no-JS menu / axe contrast / SEO snapshot scripts, and before/after shots from the DashCommerce demo.
+
+```
+skills/ecommerce-storefront-styles/
+  SKILL.md                    when to use, workflow, rules
+  references/
+    process.md                read the shop → board → token layer → checks → PR, with gotchas
+    storefront-parts.md       what each storefront part needs in any style
+    styles/01-calm-shelf.md … one file per style
+    seo.md                    Product JSON-LD, filter and template params
+    style-board.html          the three styles on one store, to show a client
+  templates/astro/            templates.ts, ProductArt.astro, shared + per-style CSS
+  scripts/                    shoot-store, check-cart-menu, contrast (axe), seo-snapshot
+  examples/dashcommerce/      screenshots from the first run
+```
+
 ## hardware-styles
 
 Pure product, Spec sheet, Dark cinematic, Bold DTC, Exploded view, Home editorial. Sample brand: Novu Air, a made-up air purifier.
@@ -99,7 +126,7 @@ Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, a
 
 ## Coming next
 
-An e-commerce storefront set, and more niches.
+More niches on the same method.
 
 ## Licence
 
