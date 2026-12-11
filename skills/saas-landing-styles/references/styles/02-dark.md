@@ -2,7 +2,7 @@
 
 Night mode, hairlines and a product that looks expensive. In the spirit of Linear, Raycast.
 
-Working page: `templates/astro/components/Dark.astro`
+Working page: `templates/html/02-dark.html` (any stack) · `templates/astro/components/Dark.astro` (Astro)
 
 ## Fonts
 Inter Tight 600 for display (-0.045em); Inter 400–600 body; Geist Mono for eyebrows and indexes.

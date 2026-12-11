@@ -1,7 +1,7 @@
 {
   "name": "design-skills",
-  "version": "0.2.0",
-  "description": "Design skills for website redesigns: ten SaaS landing-page styles and three e-commerce storefront styles, with design-lab and template workflows, motion guide and SEO checks.",
+  "version": "0.3.0",
+  "description": "Design skills for website redesigns: ten SaaS landing-page styles, three e-commerce storefront styles, and hardware, portfolio, medical and AI startup styles, with a design-lab workflow, motion guide and SEO checks.",
   "author": {
     "name": "Timchosen Uzua"
   },
@@ -12,6 +12,10 @@
     "saas",
     "redesign",
     "astro",
+    "portfolio",
+    "hardware",
+    "medical",
+    "ai",
     "ecommerce",
     "storefront"
   ]

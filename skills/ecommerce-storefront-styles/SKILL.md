@@ -16,6 +16,7 @@ Three storefront looks adapted from `saas-landing-styles` (01 Calm commerce, 05 
 | One style's rules and tokens | `references/styles/NN-name.md` |
 | SEO for shops (Product JSON-LD, filter and switch params) | `references/seo.md` |
 | A board of the three styles to show a client | `references/style-board.html` |
+| A standalone storefront page per style, any stack | `templates/html/` (see its README) |
 | Working code: template switch, placeholder art, CSS per style | `templates/astro/` (see its README) |
 | Screenshot, cart/menu, contrast and SEO checks | `scripts/` |
 | Before/after shots from the DashCommerce run | `examples/dashcommerce/` |

@@ -2,6 +2,8 @@
 
 Loud and playful. Condensed uppercase, 3px outlines, solid offset shadows, colour tiles and sticker prices. Buttons press in. Adapted from SaaS style 05 Bold blocks.
 
+Working page: `templates/html/02-bold-blocks.html` (plain HTML, any stack)
+
 Working CSS: `templates/astro/styles/bold.css` · Screens: `examples/dashcommerce/bold-*.jpg`
 
 ## Fonts

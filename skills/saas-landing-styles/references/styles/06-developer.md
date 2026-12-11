@@ -2,7 +2,7 @@
 
 Code first and precise. Builders see how it works straight away. In the spirit of Vercel, Supabase.
 
-Working page: `templates/astro/components/Developer.astro`
+Working page: `templates/html/06-developer.html` (any stack) · `templates/astro/components/Developer.astro` (Astro)
 
 ## Fonts
 Geist 600 for display (-0.05em); Geist body; Geist Mono for eyebrows, code, tags and versions.

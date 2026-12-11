@@ -2,7 +2,7 @@
 
 Light and quiet. The product leads; nothing shouts. In the spirit of WordPress.com, Tapp.
 
-Working page: `templates/astro/components/Calm.astro`
+Working page: `templates/html/01-calm.html` (any stack) · `templates/astro/components/Calm.astro` (Astro)
 
 ## Fonts
 Nunito Sans 400 for display (tight tracking, -0.055em at hero size); Inter 400–700 for UI and body.

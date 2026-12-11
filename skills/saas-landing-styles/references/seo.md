@@ -26,7 +26,7 @@ Run this before and after, on the live site and on the preview, and put the tabl
 
 - `noindex, nofollow` on every lab page.
 - Canonical to `/` (the page the variants are testing).
-- Excluded from the sitemap (`@astrojs/sitemap` `filter`).
+- Excluded from the sitemap (Astro: `@astrojs/sitemap` `filter`; Next.js: leave out of `app/sitemap.ts`; WordPress: the SEO plugin's exclude list; Webflow/Framer: hide from sitemap per page).
 - Not linked from the main navigation.
 
 When a style wins, rebuild the homepage from the content file in that style, then run the table above against the old homepage.

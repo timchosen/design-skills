@@ -1,6 +1,6 @@
 # Astro design-lab template
 
-Working pages for all ten styles, taken from dashcommerce.dev. They expect an Astro 5+ site.
+Astro versions of all ten styles, taken from dashcommerce.dev. They expect an Astro 5+ site. For any other stack, start from `../html/` and `../../references/stacks.md`.
 
 ## Copy into a site
 

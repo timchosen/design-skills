@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Standalone template: hardware 04-bold-dtc. No build step. Novu Air, its specs and all copy are made up; replace them. Keep the robots noindex tag while this is a test page. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novu Air · Bold DTC template</title>
+<meta name="description" content="Novu Air, a quiet smart air purifier. Template page in the Bold DTC style.">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+table{border-collapse:collapse;width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;background:#000;color:#fff;border-radius:8px}
+.skip:focus{top:12px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+/* Reveal on scroll: content is only hidden once the script below has run. */
+.js [data-rv]{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0ms)}
+.js [data-rv]:not(.in){opacity:0;transform:translateY(var(--ry,18px))}
+.ph-note{font-size:12px;opacity:.75}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-rv]:not(.in){opacity:1;transform:none}
+}
+
+
+:root{--navy:#14213d;--pink:#ffd6e0;--blue:#7bdff2;--lime:#c6f432;--yel:#ffe066;--ink:#14213d}
+body{background:#fff;color:var(--ink);font:500 17px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px;font-weight:600}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.links{display:flex;gap:24px}.links a{text-decoration:none}.links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cart{margin-left:auto;background:var(--lime);color:var(--navy);border-radius:999px;padding:9px 18px;font-weight:800;text-decoration:none}
+.menu{display:none;position:relative}
+.menu summary{border:2px solid #fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.sheet{position:absolute;right:0;top:calc(100% + 12px);width:min(300px,86vw);background:#fff;color:var(--navy);border:3px solid var(--navy);border-radius:20px;padding:8px;display:grid;box-shadow:6px 6px 0 var(--navy)}
+.sheet a{padding:12px 14px;border-radius:12px;text-decoration:none;font-weight:700}.sheet a:hover{background:var(--pink)}
+@media (max-width:820px){.links{display:none}.menu{display:block}.cart{margin-left:auto}}
+.bar{position:relative;background:var(--lime);font-weight:800;white-space:nowrap;overflow:hidden;padding:10px 0;border-bottom:3px solid var(--navy)}
+.bar div{display:inline-flex;gap:28px;animation:slide 24s linear infinite;padding-left:28px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;border-bottom:3px solid var(--navy)}
+.hero .copy{background:var(--pink);padding:clamp(40px,7vw,96px) max(20px,4vw)}
+h1{font-weight:800;font-size:clamp(3.2rem,8vw,6.6rem);line-height:.9;letter-spacing:-.045em}
+.hero p.lede{margin-top:20px;font-size:19px;max-width:440px}
+.price{margin-top:24px;font-size:28px;font-weight:800}
+.price s{opacity:.55;font-weight:500;margin-left:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--navy);color:#fff;padding:16px 30px;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.btn:active{transform:scale(.95)}
+.trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:15px;font-weight:700}
+.trust span::before{content:"✓ "}
+.hero .pic{background:var(--blue);display:grid;place-items:center;position:relative;min-height:440px}
+.dev{width:clamp(170px,19vw,240px);aspect-ratio:1/1.75;border-radius:30px;background:#fff;border:3px solid var(--navy);box-shadow:16px 16px 0 var(--navy);position:relative}
+.dev::before{content:"";position:absolute;inset:26px 26px auto;height:26%;border-radius:12px;background:repeating-linear-gradient(90deg,var(--navy) 0 5px,transparent 5px 14px)}
+.dev::after{content:"";position:absolute;left:50%;bottom:18%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--lime);border:2px solid var(--navy)}
+.sticker{position:absolute;right:8%;top:10%;background:var(--lime);border:3px solid var(--navy);border-radius:50%;width:120px;height:120px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:17px;line-height:1.05;transform:rotate(-12deg);animation:wob 3.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.05)}}
+
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:3px solid var(--navy)}
+.blocks div{padding:32px max(20px,3vw);border-left:3px solid var(--navy)}
+.blocks div:first-child{border-left:0}
+.blocks b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.blocks p{margin-top:8px}
+.y{background:var(--yel)}.l{background:var(--lime)}.p{background:var(--pink)}.b{background:var(--blue)}
+
+section.pad{padding:clamp(72px,9vw,120px) 0}
+h2{font-weight:800;font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:.95;letter-spacing:-.04em}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.cards article{border:3px solid var(--navy);border-radius:24px;padding:24px;box-shadow:6px 6px 0 var(--navy);transition:transform .2s}
+.cards article:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--navy)}
+.cards .ic{width:54px;height:54px;border-radius:16px;border:3px solid var(--navy);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.cards b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.cards p{margin-top:6px}
+
+.compare{border:3px solid var(--navy);border-radius:24px;overflow:hidden;margin-top:36px;box-shadow:8px 8px 0 var(--navy)}
+.compare th,.compare td{padding:16px 20px;text-align:left;border-top:2px solid var(--navy);vertical-align:top}
+.compare thead th{border-top:0;background:var(--navy);color:#fff;font-size:15px}
+.compare tbody th{width:28%}
+.compare td:nth-child(2){background:var(--lime);font-weight:800}
+.note{font-size:14px;margin-top:14px;font-weight:500}
+
+.bundle{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;background:var(--yel);border:3px solid var(--navy);border-radius:32px;padding:clamp(24px,5vw,56px)}
+.opts{display:grid;gap:12px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 18px;cursor:pointer;font-weight:700}
+.opt input{width:22px;height:22px;accent-color:var(--navy)}
+.opt span{margin-left:auto}
+.opt:has(input:checked){background:var(--lime);box-shadow:4px 4px 0 var(--navy)}
+.total{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;letter-spacing:-.03em}
+
+.faq-item{border:3px solid var(--navy);border-radius:20px;margin-bottom:12px;background:#fff;transition:box-shadow .2s}
+.faq-item[open]{box-shadow:5px 5px 0 var(--navy);background:var(--pink)}
+.faq-item summary{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;font-weight:800;font-size:19px}
+.faq-item summary::after{content:"+";font-size:26px;line-height:1;transition:transform .2s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 22px 20px}
+.faqwrap{max-width:860px;margin:36px auto 0}
+
+.closing{background:var(--blue);border-block:3px solid var(--navy);text-align:center;padding:clamp(72px,10vw,128px) 0}
+.closing p{font-size:20px;margin-top:14px}
+.foot{background:var(--navy);color:#fff;padding:56px 0 40px;font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:24px}
+.foot div{display:grid;gap:8px;align-content:start}.foot b{color:var(--lime)}.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}
+.legal{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;margin-top:20px;opacity:.85}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){
+  .hero,.bundle{grid-template-columns:1fr}.hero .pic{min-height:380px;border-top:3px solid var(--navy)}
+  .blocks{grid-template-columns:1fr}.blocks div{border-left:0;border-top:3px solid var(--navy)}.blocks div:first-child{border-top:0}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+  .compare th,.compare td{padding:12px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.compare{font-size:15px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#">novu</a>
+  <nav class="links" aria-label="Main"><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#specs">Specs</a><a href="#rooms">Rooms</a><a href="#faq">FAQ</a></nav>
+  <a class="cart" href="#buy">Cart (0)</a>
+  <details class="menu" data-menu><summary>Menu</summary><div class="sheet"><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#specs">Specs</a><a href="#rooms">Rooms</a><a href="#faq">FAQ</a><a href="#buy">Shop</a></div></details>
+</div></header>
+<div class="bar" aria-label="Offers (placeholder)"><div aria-hidden="true"><span>Free shipping on every order ✦ 30-night home trial ✦ Filters on subscription ✦ Set up in 2 minutes ✦</span><span>Free shipping on every order ✦ 30-night home trial ✦ Filters on subscription ✦ Set up in 2 minutes ✦</span></div><span class="sr-only">Free shipping on every order ✦ 30-night home trial ✦ Filters on subscription ✦ Set up in 2 minutes ✦</span></div>
+<main id="main">
+<section class="hero" id="overview">
+  <div class="copy">
+    <h1>Breathe easier. Spend less.</h1>
+    <p class="lede">Novu Air cleans rooms up to 45 m², runs at 22 dB at night and needs one filter a year.</p>
+    <p class="price">$349 <s>$399</s> <span class="ph-note">placeholder prices</span></p>
+    <a class="btn" href="#buy">Add to cart →</a>
+    <div class="trust"><span>30-night trial</span><span>Free returns</span><span>2-year warranty</span></div>
+    <p class="ph-note" style="margin-top:8px">Offer and terms are placeholders.</p>
+  </div>
+  <div class="pic"><div class="dev" aria-hidden="true"></div><span class="sticker">Placeholder<br>offer</span></div>
+</section>
+<section class="blocks" aria-label="Highlights">
+  <div class="y"><b>Quiet at night</b><p>22 dB with the light off.</p></div>
+  <div class="l"><b>Filters by post</b><p>A new one each year, if you want it.</p></div>
+  <div class="p"><b>Set up in 2 minutes</b><p>Plug in. That's it.</p></div>
+</section>
+
+<section class="pad" id="how"><div class="wrap">
+  <span class="tag">How it works</span>
+  <h2 data-rv>Four layers. Zero fuss.</h2>
+  <div class="cards">
+    <article data-rv><div class="ic y" aria-hidden="true">◎</div><b>Grille</b><p>Pulls air in from all sides.</p></article>
+    <article data-rv style="--rd:80ms"><div class="ic l" aria-hidden="true">◉</div><b>Sensor</b><p>Spots dust and smoke in seconds.</p></article>
+    <article data-rv style="--rd:160ms"><div class="ic p" aria-hidden="true">▦</div><b>H13 filter</b><p>Catches fine particles. Lasts about a year.</p></article>
+    <article data-rv style="--rd:240ms"><div class="ic b" aria-hidden="true">✺</div><b>Slow fan</b><p>Moves lots of air, quietly.</p></article>
+  </div>
+</div></section>
+
+<section class="pad" id="specs" style="padding-top:0"><div class="wrap">
+  <span class="tag">Compare</span>
+  <h2 data-rv>How to pick a purifier.</h2>
+  <div class="compare" data-rv><table><caption class="sr-only">Novu Air against what to check in any purifier</caption>
+    <thead><tr><th scope="col">Check</th><th scope="col">Novu Air</th><th scope="col">What to look for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Room size</th><td>Up to 45 m²</td><td>A rating for your room, not the biggest number on the box.</td></tr>
+      <tr><th scope="row">Night noise</th><td>22 dB</td><td>Under 30 dB if it's going in a bedroom.</td></tr>
+      <tr><th scope="row">Filter</th><td>H13, about 12 months</td><td>A HEPA-class filter and a clear replacement schedule.</td></tr>
+      <tr><th scope="row">Sensor</th><td>Laser PM2.5</td><td>Auto mode that reacts to the air, not a timer.</td></tr>
+    </tbody></table></div>
+  <p class="note">Full specs: Size 18 × 18 × 34 cm, Weight 1.9 kg, Power USB-C, 15 W.</p>
+</div></section>
+
+<section class="pad" id="rooms" style="padding-top:0"><div class="wrap">
+  <span class="tag">Rooms</span>
+  <h2 data-rv>Works where you need it.</h2>
+  <div class="cards">
+    <article class="p" data-rv><b>Bedroom</b><p>Night mode, light off.</p></article>
+    <article class="b" data-rv><b>Nursery</b><p>Quiet and child-locked.</p></article>
+    <article class="y" data-rv><b>Kitchen</b><p>Reacts when you cook.</p></article>
+    <article class="l" data-rv><b>Studio</b><p>One unit, up to 45 m².</p></article>
+  </div>
+</div></section>
+
+<section class="pad" id="buy" style="padding-top:0"><div class="wrap">
+  <div class="bundle" data-rv>
+    <div><span class="tag">Build your bundle</span><h2>Pick your setup.</h2>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="sr-only">Bundle</legend><div class="opts">
+        <label class="opt"><input type="radio" name="b" checked> Novu Air <span>$349</span></label>
+        <label class="opt"><input type="radio" name="b"> Novu Air + filter subscription <span>$349 + $39/yr</span></label>
+        <label class="opt"><input type="radio" name="b"> Two Novu Air <span>$649</span></label>
+      </div></fieldset>
+      <p class="ph-note" style="margin-top:10px">All prices are placeholders.</p>
+    </div>
+    <div style="text-align:center"><div class="dev" style="margin:0 auto" aria-hidden="true"></div><p class="total" style="margin-top:28px">$349</p><a class="btn" href="#">Add to cart →</a></div>
+  </div>
+</div></section>
+
+<section class="pad" id="faq" style="padding-top:0"><div class="wrap">
+  <h2 style="text-align:center" data-rv>Questions? Answers.</h2>
+  <div class="faqwrap"><details class="faq-item"><summary>How often do I change the filter?</summary><p>About every 12 months in a typical home. The app and the status light tell you when it is due, based on how much air the filter has cleaned.</p></details><details class="faq-item"><summary>How loud is it?</summary><p>From 22 dB in night mode up to 48 dB on the highest setting. Night mode also dims the light.</p></details><details class="faq-item"><summary>What size room does it cover?</summary><p>Rooms up to 45 m² at the recommended setting. Larger open-plan spaces work best with two units.</p></details><details class="faq-item"><summary>Do I need the app?</summary><p>No. Every setting is on the device. The app adds schedules, filter reminders and air-quality history.</p></details><details class="faq-item"><summary>Can I return it?</summary><p>Placeholder policy: a 30-night home trial with free returns. Replace with your real terms.</p></details></div>
+</div></section>
+
+<section class="closing"><div class="wrap">
+  <h2 data-rv>Cleaner air. Today.</h2>
+  <p data-rv>Free shipping and a 30-night trial (placeholder offer).</p>
+  <a class="btn" href="#buy" data-rv>Add to cart →</a>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><b style="font-size:26px;color:#fff">novu</b><span>Breathe easier.</span></div>
+  <div><b>Shop</b><a href="#buy">Novu Air</a><a href="#how">Filters</a><a href="#">Accessories</a></div><div><b>Support</b><a href="#">Set-up guide</a><a href="#">Filter finder</a><a href="#">Contact</a></div><div><b>Company</b><a href="#">About</a><a href="#">Journal</a><a href="#">Privacy</a></div>
+  <p class="legal">Novu Air is a made-up product used in this template. Replace all names, specs, offers and prices.</p>
+</div></footer>
+
+
+<script>
+(() => {
+  const els = document.querySelectorAll("[data-rv]");
+  if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach((e) => io.observe(e));
+  // Close the mobile menu after a link in it is used.
+  document.querySelectorAll("details[data-menu] a").forEach((a) => a.addEventListener("click", () => a.closest("details")?.removeAttribute("open")));
+})();
+</script>
+
+</body>
+</html>

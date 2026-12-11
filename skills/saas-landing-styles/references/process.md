@@ -8,7 +8,7 @@
 
 ## 2. Content first
 
-- Put every word in one content file (`templates/astro/lib/landing.ts`): nav, hero (kicker, title, highlight, lede, buttons, note), stats, features, migration, steps, use cases, developer block, pricing, FAQs, closing, footer.
+- Put every word in one content source: a JSON, YAML or TS file, or CMS entries (`templates/astro/lib/landing.ts` shows the shape): nav, hero (kicker, title, highlight, lede, buttons, note), stats, features, migration, steps, use cases, developer block, pricing, FAQs, closing, footer.
 - Pull prices, limits and version numbers from the product's own data file, never retype them.
 - Facts only. If a number, quote or logo isn't real and approved, leave it out or label it as a placeholder.
 
@@ -19,29 +19,30 @@
 
 ## 4. Build in a design lab
 
-Copy `templates/astro/` into the site (see its README). It gives you:
+A design lab is a set of test pages, one per style, that use the real content and sit beside the live site without competing with it. It works the same in any stack:
 
-- `/lab` index and `/lab/<style>` pages that read the shared content.
-- `noindex, nofollow`, canonical to `/`, and a sitemap filter, so the lab never competes with the real homepage.
-- A switcher bar (previous / next / feedback / hide). Feedback goes to the contact form with `ref=lab-<style>`.
-- Shared helpers: `AdminMock` (a small product screen recoloured per style with CSS variables) and `CodeLines`.
+- One page per style at `/lab/<style>`, plus an index at `/lab`.
+- `<meta name="robots" content="noindex, nofollow">` and `<link rel="canonical" href="https://<site>/">` on every lab page.
+- Lab pages left out of the sitemap and the main navigation.
+- A small fixed bar on each page: previous, next, feedback (to the contact form with `ref=lab-<style>`), hide.
 
-Gotchas found while building these:
+Start each page from `templates/html/<style>.html` (self-contained: CSS and script inline, one image) and move it into the site's stack. `references/stacks.md` has the steps for React/Next.js, Vue/Nuxt, SvelteKit, Astro, WordPress, Webflow/Framer and static sites. For Astro, `templates/astro/` is ready to copy.
 
-- Astro's compiler can choke on JSX fragments (`<>…</>`) inside `<pre>`; keep code samples in a small component, or use a `div` with `white-space: pre`.
-- Astro collapses whitespace between elements, so give terminal lines `display: block` instead of relying on newlines.
-- `section.wrap { margin-top }` rules also hit the hero if it shares the class; reset it.
+Gotchas seen while building these (most apply to any component framework):
+
+- Frameworks collapse whitespace between elements, so give terminal and code lines `display: block` instead of relying on newlines.
+- A shared `section { margin-top }` rule also hits the hero if it shares the class; reset it.
 - `.card { background }` beats `pre { background }`; scope code-block colours with the class.
 - Clip sideways overflow at `html` (`overflow-x: clip`) so decorative glows don't create a horizontal scroll on phones.
+- Astro only: JSX fragments (`<>…</>`) inside `<pre>` break the compiler; keep code samples in a small component.
 
 ## 5. Check every page
 
-Run `scripts/shoot.cjs` against a local build:
+Run `scripts/shoot.cjs` against any running copy of the pages (dev server, preview deploy, or files opened from disk):
 
 ```bash
-npm run build
-npx serve .vercel/output/static -l 4411   # or your adapter's static output
-node scripts/shoot.cjs http://localhost:4411 ./shots calm dark gradient
+node scripts/shoot.cjs ./shots http://localhost:3000/lab/calm http://localhost:3000/lab/dark
+node scripts/shoot.cjs ./shots file://$PWD/templates/html/01-calm.html
 ```
 
 It screenshots each page at 1440px and 390px (top and full length, with reveals forced on) and prints horizontal overflow and console errors. Look at every screenshot. Fix, rebuild, shoot again once.

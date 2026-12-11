@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Portfolio template 04: Dark 3D showcase. Self-contained: no build step, no external images. Mara Lindqvist and her projects are made up; replace them. Keep the robots noindex while this is a test page. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara Lindqvist · Product designer</title>
+<meta name="description" content="Mara Lindqvist is an independent product designer in Stockholm. (Placeholder portfolio template.)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+[data-rv]{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0ms)}
+.js [data-rv]:not(.in){opacity:0;transform:translateY(var(--ry,18px))}
+/* Drawn project screens (placeholders for real work). Colours come from --s-bg --s-ink --s-acc --s-soft. */
+.scr{position:relative;background:var(--s-bg,#fff);color:var(--s-ink,#111);overflow:hidden;font:500 12px/1.3 system-ui,sans-serif;container-type:inline-size}
+.scr-ledger{padding:6% 7%;display:flex;flex-direction:column}
+.scr-ledger small{display:block;opacity:.6;font-size:max(9px,3.2cqi)}
+.scr-ledger b{display:block;font-size:max(16px,8cqi);letter-spacing:-.03em;line-height:1.05;margin:1% 0 4%}
+.scr-ledger .bars{display:flex;align-items:flex-end;gap:3%;flex:1;min-height:30px;margin-bottom:3%}
+.scr-ledger .bars i{flex:1;background:var(--s-soft,#ddd);border-radius:2px 2px 0 0}
+.scr-ledger .bars i:nth-child(5){background:var(--s-acc,#e8341c)}
+.scr-ledger .row{display:flex;justify-content:space-between;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding:2.2% 0;font-size:max(9px,3cqi)}
+.scr-kiosk{padding:7%;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-content:center}
+.scr-kiosk p{grid-column:1/-1;font-weight:700;font-size:max(12px,8cqi)}
+.scr-kiosk span{display:grid;place-items:center;aspect-ratio:1.5;border-radius:8px;background:var(--s-soft,#fff);color:var(--s-ink,#111);font-weight:700;font-size:max(10px,5cqi)}
+.scr-kiosk span:first-of-type{background:var(--s-acc,#ffd23f)}
+.scr-type{display:grid;place-items:center;align-content:center;gap:4%}
+.scr-type b{font:800 max(40px,40cqi)/1 Georgia,serif;letter-spacing:-.04em}
+.scr-type b i{color:var(--s-acc,#e8341c);font-style:italic}
+.scr-type small{font-size:max(9px,4cqi);opacity:.7}
+.scr-clinic{padding:7%;display:grid;grid-template-columns:repeat(5,1fr);gap:4%;align-content:center}
+.scr-clinic p{grid-column:1/-1;font-weight:700;font-size:max(11px,6cqi)}
+.scr-clinic i{aspect-ratio:1;border-radius:4px;background:var(--s-soft,#e7e4dc)}
+.scr-clinic i.on{background:var(--s-acc,#e8341c)}
+.scr-system{padding:7%;display:grid;gap:6%;align-content:center}
+.scr-system .sw{display:flex;gap:4%}.scr-system .sw i{flex:1;aspect-ratio:1;border-radius:50%}
+.scr-system .bt{display:flex;gap:4%}.scr-system .bt span{flex:1;border-radius:6px;padding:5% 0;text-align:center;font-size:max(9px,4.5cqi);font-weight:700;background:var(--s-soft,#eee)}
+.scr-system .bt span:first-child{background:var(--s-acc,#111);color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js [data-rv]:not(.in){opacity:1;transform:none}}
+
+
+:root{--bg:#07070a;--ink:#f1f0f7;--dim:#a3a1b5;--vio:#7c5cff;--teal:#26d0ce;--pink:#ff5c93;--glass:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;
+ background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1px 1px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 65%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff4,transparent);background-size:400px 400px}
+h1,h2,h3,.wm{font-family:Syne,Inter,sans-serif}
+.wrap{max-width:1280px;margin-inline:auto;padding:0 max(16px,4vw)}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:26px;padding:16px max(16px,4vw);background:rgba(7,7,10,.6);backdrop-filter:blur(14px)}
+.wm{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}.wm sup{color:var(--teal)}
+.nav nav{display:flex;gap:22px;margin-left:auto;color:var(--dim)}.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:14px}.status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.talk{position:relative;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--vio),var(--teal),var(--pink)) border-box;border:1.5px solid transparent;white-space:nowrap}
+.menu{display:none;margin-left:auto;position:relative}.menu summary{padding:8px 14px;border:1px solid var(--edge);border-radius:999px}
+.sheet{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;background:rgba(20,20,28,.95);border:1px solid var(--edge);border-radius:18px;padding:8px;display:grid}
+.sheet a{padding:12px;border-radius:12px;text-decoration:none}.sheet a:hover{background:var(--glass)}
+@media(max-width:860px){.nav nav,.nav .status,.nav .talk{display:none}.menu{display:block}}
+.hero{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;overflow:hidden;perspective:1200px}
+.orb{position:absolute;width:min(46vw,520px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 3%,#c9b8ff 10%,var(--vio) 38%,#2a1a6e 70%,#0c0820 100%);box-shadow:0 0 120px rgba(124,92,255,.45);animation:bob 8s ease-in-out infinite}
+.ring{position:absolute;width:min(70vw,800px);aspect-ratio:1;border-radius:50%;border:3px solid transparent;background:conic-gradient(from 0deg,var(--vio),var(--teal),var(--pink),var(--vio)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transform:rotateX(72deg);animation:spin 14s linear infinite;filter:drop-shadow(0 0 12px var(--teal))}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(1turn)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+h1{position:relative;font-weight:800;font-size:clamp(3.4rem,11vw,10rem);line-height:.86;letter-spacing:-.03em;text-transform:uppercase;mix-blend-mode:difference;color:#fff}
+.hero p{position:relative;margin-top:22px;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.hero .ctas{position:relative;display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--edge);backdrop-filter:blur(8px)}
+.float{position:absolute;width:clamp(140px,16vw,230px);padding:8px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);animation:fl 9s ease-in-out infinite}
+.float .scr{border-radius:10px;aspect-ratio:4/3}
+.float small{display:block;padding:8px 4px 2px;font-size:12px;color:var(--dim)}
+.f1{left:5%;top:16%;transform:rotate(-8deg) rotateY(18deg)}.f2{right:6%;top:12%;animation-delay:-3s;transform:rotate(6deg) rotateY(-18deg)}.f3{right:12%;bottom:10%;animation-delay:-6s;transform:rotate(-4deg)}.f4{left:10%;bottom:12%;animation-delay:-4s;transform:rotate(5deg)}
+@keyframes fl{50%{translate:0 -16px}}
+.cur{position:absolute;width:64px;height:64px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-size:11px;letter-spacing:.1em;left:58%;top:62%;animation:cur 10s ease-in-out infinite;mix-blend-mode:difference}
+@keyframes cur{33%{transform:translate(-160px,-80px)}66%{transform:translate(120px,-140px)}}
+@media(max-width:760px){.float,.cur{display:none}h1{font-size:10.5vw}.hero{min-height:560px}}
+.car{overflow:hidden;padding-block:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.car .track{display:flex;gap:16px;width:max-content;animation:slide 40s linear infinite}
+.car a{width:260px;border-radius:18px;padding:16px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;color:#fff;font-weight:600}
+.car a span{display:flex;justify-content:space-between;font-size:14px}
+@keyframes slide{to{transform:translateX(-50%)}}
+main>section{margin-top:clamp(72px,10vw,140px)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sh h2{font-weight:800;font-size:clamp(2.2rem,5vw,4.2rem);line-height:.95;letter-spacing:-.03em}
+.sh h2 span{background:linear-gradient(90deg,var(--vio),var(--teal),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh p{color:var(--dim);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{border-radius:24px;background:var(--glass);border:1px solid var(--edge);padding:14px;text-decoration:none;display:block;transition:transform .4s,border-color .4s;transform-style:preserve-3d}
+@media(hover:hover){.card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-4deg) translateY(-4px);border-color:rgba(255,255,255,.3)}}
+.card .cov{border-radius:16px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.card .cov .scr{width:100%;aspect-ratio:4/3;border-radius:10px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;padding:16px 6px 4px}
+.card h3{font-size:1.5rem;letter-spacing:-.02em}.card small{color:var(--dim)}
+.card p{color:var(--dim);padding:0 6px 6px;font-size:15px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;border-radius:28px;padding:clamp(20px,3vw,40px);background:radial-gradient(80% 120% at 0% 0%,rgba(124,92,255,.35),transparent 60%),radial-gradient(80% 120% at 100% 100%,rgba(38,208,206,.25),transparent 60%),#0d0d14;border:1px solid var(--edge)}
+.feat .scr{border-radius:16px;aspect-ratio:16/10;--s-bg:#14141d;--s-ink:#f1f0f7;--s-acc:var(--teal);--s-soft:#2a2a3a}
+.feat h3{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.03em;margin:12px 0}
+.feat p{color:var(--dim)}.kick{color:var(--teal);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.feat .ctas{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+.caps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.caps li{border-radius:20px;background:var(--glass);border:1px solid var(--edge);padding:22px}
+.caps b{display:block;font:700 1.2rem Syne;margin:14px 0 6px}.caps span{color:var(--dim);font-size:15px}
+.caps i{display:block;width:36px;height:36px;border-radius:50%;background:conic-gradient(var(--vio),var(--teal),var(--pink),var(--vio))}
+@media(max-width:900px){.caps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.caps{grid-template-columns:1fr}}
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;align-items:center}
+.about .por{aspect-ratio:1;border-radius:50%;max-width:360px;background:radial-gradient(circle at 35% 30%,#fff3,transparent 40%),conic-gradient(from 120deg,var(--vio),var(--teal),var(--pink),var(--vio));display:grid;place-items:center;font-size:12px;color:#fff}
+.about p{font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1.4}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.notes li a{display:flex;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--edge);text-decoration:none;font:700 clamp(1.2rem,2.2vw,1.8rem) Syne;letter-spacing:-.01em}
+.notes li a small{font:400 14px Inter;color:var(--dim);white-space:nowrap}
+.notes li a:hover{color:var(--teal)}
+.contact{text-align:center;padding-block:clamp(72px,10vw,140px);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:auto 0 -60% 0;height:120%;background:radial-gradient(50% 50% at 50% 50%,rgba(124,92,255,.35),transparent 70%);pointer-events:none}
+.contact h2{position:relative;font-weight:800;font-size:clamp(3rem,10vw,8rem);line-height:.86;letter-spacing:-.04em;text-transform:uppercase}
+.contact p{position:relative;color:var(--dim);margin:18px 0 28px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:24px 48px;color:var(--dim);font-size:14px;border-top:1px solid var(--edge)}
+
+</style>
+</head>
+<body>
+
+<header class="nav">
+ <a class="wm" href="#">mara<sup>*</sup></a>
+ <nav aria-label="Main"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a></nav>
+ <span class="status"><i aria-hidden="true"></i>Available for Q1</span>
+ <a class="talk" href="#contact">Let's talk</a>
+ <details class="menu" data-menu><summary>Menu</summary><div class="sheet"><a href="#work">Work</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Let's talk · available Q1</a></div></details>
+</header>
+<main>
+ <section class="hero" style="margin-top:0" aria-labelledby="hi">
+  <div class="ring" aria-hidden="true"></div><div class="orb" aria-hidden="true"></div>
+  <figure class="float f1" aria-hidden="true"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#7c5cff"><div class="scr scr-ledger "><small>Cash this month</small><b>£12,480</b><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:66%"></i></div><div class="row"><span>Studio rent</span><span>−£900</span></div><div class="row"><span>Invoice #208</span><span>+£2,400</span></div></div></div><small>Ledger app · 2026</small></figure><figure class="float f2" aria-hidden="true"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#26d0ce"><div class="scr scr-kiosk "><p>Where to?</p><span>Single</span><span>Return</span><span>Day pass</span><span>Help</span></div></div><small>Transit kiosk · 2025</small></figure><figure class="float f3" aria-hidden="true"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#ff5c93"><div class="scr scr-type "><b>A<i>a</i></b><small>Fraunces / Inter</small></div></div><small>Type tool · 2024</small></figure><figure class="float f4" aria-hidden="true"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#26d0ce"><div class="scr scr-clinic "><p>Pick a time</p><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></div></div><small>Clinic · 2023</small></figure>
+  <div class="cur" aria-hidden="true">VIEW</div>
+  <div style="position:relative"><h1 id="hi">Mara<br>Lindqvist</h1><p>Product designer · Stockholm · Scroll to explore ↓</p>
+   <div class="ctas"><a class="btn" href="#work">Explore the work</a><a class="btn ghost" href="#contact">Let's talk</a></div></div>
+ </section>
+ <div class="car" aria-hidden="true"><div class="track"><a href="#work" style="background:linear-gradient(140deg,#4b2bd6,#7c5cff)"><span>Ledger app<em>2026</em></span><span>Product</span></a><a href="#work" style="background:linear-gradient(140deg,#0f6e6d,#26d0ce)"><span>Transit kiosk<em>2025</em></span><span>Service</span></a><a href="#work" style="background:linear-gradient(140deg,#a3245a,#ff5c93)"><span>Type tool<em>2024</em></span><span>Side project</span></a><a href="#work" style="background:linear-gradient(140deg,#8a6a12,#e0b838)"><span>Clinic booking<em>2023</em></span><span>Product</span></a><a href="#work" style="background:linear-gradient(140deg,#2a2a35,#5b5b70)"><span>Design system<em>2022</em></span><span>Systems</span></a><a href="#work" style="background:linear-gradient(140deg,#4b2bd6,#7c5cff)"><span>Ledger app<em>2026</em></span><span>Product</span></a><a href="#work" style="background:linear-gradient(140deg,#0f6e6d,#26d0ce)"><span>Transit kiosk<em>2025</em></span><span>Service</span></a><a href="#work" style="background:linear-gradient(140deg,#a3245a,#ff5c93)"><span>Type tool<em>2024</em></span><span>Side project</span></a><a href="#work" style="background:linear-gradient(140deg,#8a6a12,#e0b838)"><span>Clinic booking<em>2023</em></span><span>Product</span></a><a href="#work" style="background:linear-gradient(140deg,#2a2a35,#5b5b70)"><span>Design system<em>2022</em></span><span>Systems</span></a></div></div>
+
+ <section class="wrap" id="work" aria-labelledby="w-h">
+  <div class="sh"><h2 id="w-h">Selected <span>work</span></h2><p>Four shipped projects. Screens are drawn placeholders; swap in real renders or video.</p></div>
+  <div class="grid"><a class="card" href="#" data-rv style="--rd:0ms"><div class="cov" style="background:linear-gradient(140deg,#4b2bd6,#7c5cff)"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#fff;width:62%"><div class="scr scr-ledger "><small>Cash this month</small><b>£12,480</b><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:66%"></i></div><div class="row"><span>Studio rent</span><span>−£900</span></div><div class="row"><span>Invoice #208</span><span>+£2,400</span></div></div></div></div><div class="meta"><h3>Ledger app</h3><small>2026 · Lead designer</small></div><p>A calmer money app for freelancers: invoices, bills and tax set-aside in one place.</p></a><a class="card" href="#" data-rv style="--rd:80ms"><div class="cov" style="background:linear-gradient(140deg,#0f6e6d,#26d0ce)"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#fff;width:62%"><div class="scr scr-kiosk "><p>Where to?</p><span>Single</span><span>Return</span><span>Day pass</span><span>Help</span></div></div></div><div class="meta"><h3>Transit kiosk</h3><small>2025 · UX and UI</small></div><p>A ticket machine you can use with gloves on, in four languages.</p></a><a class="card" href="#" data-rv style="--rd:0ms"><div class="cov" style="background:linear-gradient(140deg,#a3245a,#ff5c93)"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#fff;width:62%"><div class="scr scr-type "><b>A<i>a</i></b><small>Fraunces / Inter</small></div></div></div><div class="meta"><h3>Type tool</h3><small>2024 · Design and build</small></div><p>A small browser tool for testing type pairings on real copy.</p></a><a class="card" href="#" data-rv style="--rd:80ms"><div class="cov" style="background:linear-gradient(140deg,#8a6a12,#e0b838)"><div style="--s-bg:#14141d;--s-ink:#f1f0f7;--s-soft:#2a2a3a;--s-acc:#fff;width:62%"><div class="scr scr-clinic "><p>Pick a time</p><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></div></div></div><div class="meta"><h3>Clinic booking</h3><small>2023 · Product designer</small></div><p>Booking a doctor's appointment in three taps, built with the front desk.</p></a></div>
+ </section>
+
+ <section class="wrap" id="lab" aria-labelledby="l-h">
+  <div class="feat" data-rv><div><div class="scr scr-ledger "><small>Cash this month</small><b>£12,480</b><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:66%"></i></div><div class="row"><span>Studio rent</span><span>−£900</span></div><div class="row"><span>Invoice #208</span><span>+£2,400</span></div></div></div>
+   <div><p class="kick">Case study · fintech</p><h3 id="l-h">Making money feel calm again</h3><p>A money app for freelancers rebuilt around three questions: what came in, what goes out and what to set aside. Lead designer, 2026.</p><div class="ctas"><a class="btn" href="#">Enter the case study</a><a class="btn ghost" href="#">Watch the walkthrough</a></div></div></div>
+ </section>
+
+ <section class="wrap" aria-labelledby="c-h">
+  <div class="sh"><h2 id="c-h">What I <span>do</span></h2><p>From first sketch to shipped product.</p></div>
+  <ul class="caps"><li data-rv style="--rd:0ms"><i aria-hidden="true"></i><b>Product design</b><span>From a fuzzy problem to a shipped flow: research, flows, UI and hand-off.</span></li><li data-rv style="--rd:70ms"><i aria-hidden="true"></i><b>Design systems</b><span>Tokens, components and docs your engineers will actually use.</span></li><li data-rv style="--rd:140ms"><i aria-hidden="true"></i><b>Prototyping</b><span>Clickable and coded prototypes to test ideas before you build them.</span></li><li data-rv style="--rd:210ms"><i aria-hidden="true"></i><b>Workshops</b><span>Half-day sessions to align a team on a problem and a plan.</span></li></ul>
+ </section>
+
+ <section class="wrap" id="about" aria-labelledby="a-h">
+  <div class="sh"><h2 id="a-h">About</h2></div>
+  <div class="about"><div class="por" role="img" aria-label="Portrait placeholder">Portrait placeholder</div>
+   <div data-rv><p>Ten years of product design for fintech, health and transit (placeholder). I like plain words, fewer screens and working closely with engineers.</p>
+    <ol class="caps" style="grid-template-columns:repeat(2,1fr);margin-top:24px"><li><b>1. Listen</b><span>A week with your team and your users.</span></li><li><b>2. Shape</b><span>Flows and rough screens, tested early.</span></li><li><b>3. Build</b><span>Polished UI, made with your engineers.</span></li><li><b>4. Hand over</b><span>Docs and a system so it lasts.</span></li></ol></div></div>
+ </section>
+
+ <section class="wrap" aria-labelledby="n-h">
+  <div class="sh"><h2 id="n-h">Notes</h2></div>
+  <ul class="notes"><li><a href="#"><span>Design reviews that don't hurt</span><small>Essay · 6 min</small></a></li><li><a href="#"><span>Building my own type tester</span><small>Tools · 4 min</small></a></li><li><a href="#"><span>What a kiosk taught me about defaults</span><small>Field notes · 5 min</small></a></li></ul>
+ </section>
+
+ <section class="contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap"><h2 id="ct-h">Let's<br>talk</h2><p>Open for two projects from January.</p><a class="btn" href="mailto:hello@example.com">hello@example.com (placeholder)</a></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>© Mara Lindqvist</span><span>Stockholm</span><span>Read.cv · LinkedIn · Instagram</span></div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+(()=>{const els=document.querySelectorAll("[data-rv]");
+if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+els.forEach(e=>io.observe(e));
+document.querySelectorAll("details[data-menu] a").forEach(a=>a.addEventListener("click",()=>a.closest("details").removeAttribute("open")));})();
+</script>
+
+</body>
+</html>
