@@ -1,11 +1,13 @@
 {
   "name": "design-skills",
-  "owner": { "name": "Timchosen Uzua" },
+  "owner": {
+    "name": "Timchosen Uzua"
+  },
   "plugins": [
     {
       "name": "design-skills",
       "source": "./",
-      "description": "Ten SaaS landing-page styles with a design-lab workflow, motion guide and SEO checks."
+      "description": "Design skills for website redesigns: ten SaaS landing-page styles plus hardware, portfolio, medical and AI startup styles, with a design-lab workflow, motion guide and SEO checks."
     }
   ]
 }

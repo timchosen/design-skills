@@ -1,6 +1,16 @@
 # design-skills
 
-Design skills for redesigning websites, starting with SaaS landing pages.
+Design skills for redesigning websites: ten SaaS landing-page styles, plus six styles each for hardware, portfolio, medical and AI startup sites. Every style is written down as decisions (fonts, colours, menu, hero, sections, images, motion) with a live sample.
+
+| Skill | Styles | For |
+|---|---|---|
+| [saas-landing-styles](skills/saas-landing-styles) | 10 | Software and SaaS marketing sites (with working Astro pages) |
+| [hardware-styles](skills/hardware-styles) | 6 | Physical products, devices, DTC hardware |
+| [portfolio-styles](skills/portfolio-styles) | 6 | Designers, developers, studios |
+| [medical-styles](skills/medical-styles) | 6 | Clinics, practices, telehealth, specialist services |
+| [ai-startup-styles](skills/ai-startup-styles) | 6 | AI products and agents, built on the SaaS foundations |
+
+The niche skills reuse the SaaS skill's method (research, one content file, a design lab, screenshot checks, SEO before/after), so install them together.
 
 ## saas-landing-styles
 
@@ -21,7 +31,7 @@ Ten landing-page styles for software products, each written down as decisions (f
 
 It also covers the method around them: research, a single content file, a `noindex` design lab for testing styles side by side, screenshot checks, motion choices (CSS, Motion, GSAP, Rive/Lottie, HyperFrames, Remotion) and an SEO before/after checklist.
 
-See them live: [dashcommerce.dev/lab](https://dashcommerce.dev/lab).
+![The ten SaaS styles](docs/screenshots/saas.jpg)
 
 ### Install
 
@@ -49,9 +59,35 @@ skills/saas-landing-styles/
   scripts/shoot.cjs         screenshots at 1440px and 390px, overflow and console checks
 ```
 
-### Coming next
+## hardware-styles
 
-Niche presets built on the same method: hardware, portfolio, medical, AI startups.
+Pure product, Spec sheet, Dark cinematic, Bold DTC, Exploded view, Home editorial. Sample brand: Novu Air, a made-up air purifier.
+
+![The six hardware styles](docs/screenshots/hardware.jpg)
+
+## portfolio-styles
+
+Swiss case study, Bento studio, Editorial magazine, Dark 3D showcase, Playful scrapbook, Minimal index. Sample: Mara Lindqvist, a made-up product designer.
+
+![The six portfolio styles](docs/screenshots/portfolio.jpg)
+
+## medical-styles
+
+Clinical trust, Warm community care, Accessible public service, Telehealth app, Premium private practice, Specialist and research. Sample: Riverbend Family Clinic (made up). No health claims, invented clinicians or reviews; accessibility first.
+
+![The six medical styles](docs/screenshots/medical.jpg)
+
+## ai-startup-styles
+
+The SaaS styles with AI-native graphics and motion: Dark precision, Gradient wave, Developer split, Soft glass, Calm commerce and Enterprise trust, each showing the AI at work (streamed answers, agent run traces, terminal runs, match links, system diagrams). Sample: Tessel, made-up AI agents for finance teams.
+
+![The six AI startup styles](docs/screenshots/ai.jpg)
+
+Each niche skill has a `SKILL.md`, one file per style in `references/styles/`, and the full style board in `references/style-board.html`.
+
+## Coming next
+
+Working Astro pages for the niche styles, an e-commerce storefront set, and more niches.
 
 ## Licence
 
